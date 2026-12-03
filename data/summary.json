@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-03T18:57:19",
+  "mode": "latest",
+  "records": 2000,
+  "csv": "C:\\GAZETTERS\\data\\gazette_index.csv",
+  "excel": "C:\\GAZETTERS\\data\\gazette_index.xlsx",
+  "pdf_dir": "C:\\GAZETTERS\\data\\pdfs",
+  "pdfs": {
+    "exists": 2,
+    "downloaded": 1998,
+    "failed": 0,
+    "no_link": 0
+  },
+  "filters": {
+    "press": "0",
+    "gazette_type": "1",
+    "part": "0",
+    "department": "0",
+    "issue_no": "",
+    "extra_no": ""
+  }
+}

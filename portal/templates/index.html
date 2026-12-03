@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#6b1020">
+  <title>Gazette Search · Gujarat Government Gazette</title>
+  <meta name="description" content="Search the Gujarat Government Gazette index by department, part, press, date or issue number. Every result links to the official PDF.">
+  <meta property="og:title" content="Gazette Search · Gujarat Government Gazette">
+  <meta property="og:description" content="A searchable index of Gujarat Government Gazette notifications, with direct links to the official PDFs.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Gujarat Government Gazette Index",
+    "description": "A searchable index of Gujarat Government Gazette notifications with links to the official PDFs.",
+    "isAccessibleForFree": true,
+    "creator": {"@type": "Organization", "name": "Unofficial search mirror"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <span>Government of Gujarat · Directorate of Government Printing &amp; Stationery</span>
+      <span class="topbar__note">Unofficial search mirror · Public records</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead__seal" aria-hidden="true"></div>
+    <div class="wrap masthead__inner">
+      <p class="eyebrow"><span class="eyebrow__line"></span> e-Gazette Archive · Gujarat</p>
+      <h1>Find the notification<br>that <em>matters.</em></h1>
+      <p class="lede">A searchable index of the Gujarat Government Gazette. Filter by department, part, press and date — then open the official PDF.</p>
+
+      <form id="search-form" class="search" role="search">
+        <label class="sr-only" for="q">Search gazettes</label>
+        <input id="q" name="q" type="search" placeholder="Search “land acquisition”, “Revenue”, or an issue number…" autocomplete="off" spellcheck="false">
+        <button type="submit">Search archive</button>
+      </form>
+
+      <dl class="stats">
+        <div><dt>Records</dt><dd id="stat-total">—</dd></div>
+        <div><dt>PDFs</dt><dd id="stat-pdfs">—</dd></div>
+        <div><dt>Text-indexed</dt><dd id="stat-text">—</dd></div>
+        <div><dt>Coverage</dt><dd id="stat-range">—</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <div class="filters__head">
+        <h2>Refine</h2>
+        <button id="clear-filters" class="link-button" type="button">Clear all</button>
+      </div>
+
+      <form id="filters-form">
+        <div class="field">
+          <label for="filter-year">Year</label>
+          <select id="filter-year"><option value="">All years</option></select>
+        </div>
+
+        <div class="field">
+          <label for="filter-type">Gazette type</label>
+          <select id="filter-type"><option value="">All types</option></select>
+        </div>
+
+        <div class="field">
+          <label for="filter-part">Part</label>
+          <select id="filter-part"><option value="">All parts</option></select>
+        </div>
+
+        <div class="field">
+          <label for="filter-press">Press</label>
+          <select id="filter-press"><option value="">All presses</option></select>
+        </div>
+
+        <div class="field">
+          <label for="filter-department">Department</label>
+          <select id="filter-department"><option value="">All departments</option></select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="filter-date-from">From</label>
+            <input type="date" id="filter-date-from">
+          </div>
+          <div class="field">
+            <label for="filter-date-to">To</label>
+            <input type="date" id="filter-date-to">
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="filter-has-pdf">
+          <span>Only records with a PDF</span>
+        </label>
+
+        <p class="filters__note">Filters apply instantly.</p>
+      </form>
+    </aside>
+
+    <section class="results" id="results" aria-labelledby="results-title">
+      <div class="results__toolbar">
+        <div>
+          <h2 id="results-title" class="sr-only">Search results</h2>
+          <p id="result-count" class="result-count" aria-live="polite">Loading the archive…</p>
+        </div>
+        <div class="results__controls">
+          <button id="filters-toggle" class="filters-toggle" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+          <label class="sort">Sort
+            <select id="sort">
+              <option value="date_desc">Newest first</option>
+              <option value="date_asc">Oldest first</option>
+              <option value="relevance">Relevance</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="result-list" class="result-list" aria-busy="false"></div>
+      <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div>
+        <p class="footer__brand">The Gujarat Gazette</p>
+        <p class="footer__note">An unofficial search index built from the public e-Gazette portal. Always verify a notification against the official PDF before relying on it.</p>
+      </div>
+      <div class="footer__links">
+        <a href="https://egazette.gujarat.gov.in/GazettesSearch.aspx" target="_blank" rel="noopener">Official search portal ↗</a>
+        <span id="footer-built"></span>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <p style="padding:24px;text-align:center">This search interface needs JavaScript. The index is also available as CSV and Excel in the project data folder.</p>
+  </noscript>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
