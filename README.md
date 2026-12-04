@@ -36,6 +36,25 @@ The current 2,000-record snapshot covers 22 Oct – 3 Dec 2026, with 2,000 PDFs
 and 2,000 text-indexed documents. Try searches like `land acquisition`,
 `reservation`, `Revenue`, or an issue number.
 
+### Used by LRMS
+
+LRMS (Land Master → record Output → **Gazettes** tab, and the `/gazettes`
+page) calls this service server-side via `GAZETTE_API_URL`:
+
+- `GET /api/gazettes` — full-text + filter search
+- `GET /api/meta` — facets
+- `GET /api/land-match?village=&village_gu=&taluka=&numbers=` — gazettes that
+  mention one land record, in tiers: `survey` (village within 30 tokens of a
+  block/survey no.), `document` (both in the same gazette), `village`
+  (village only). Village is tried in English and Gujarati, numbers in Latin
+  and Gujarati digits.
+- `GET /pdfs/{file}` — proxied by LRMS so the key stays server-side
+
+Set `GAZETTE_API_KEY` on this service (and the same value in LRMS) when it is
+reachable from the internet; requests to `/api/*` and `/pdfs/*` then need the
+`X-API-Key` header. The bundled UI does not send it, so leave it unset for
+local browsing.
+
 For the 44k scaling plan, loading data into another website, query/load
 balancing and the RAG phase, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 

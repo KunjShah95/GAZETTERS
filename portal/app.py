@@ -8,10 +8,16 @@ Run from the project root:
 Environment variables:
     GAZETTE_DB       path to the SQLite database (default: portal/gazettes.db)
     GAZETTE_PDF_DIR  folder containing the PDFs (default: data/pdfs)
+    GAZETTE_PDF_BASE_URL  public CDN/bucket base for PDF links (optional)
+    GAZETTE_API_KEY  if set, /api/* and /pdfs/* require header X-API-Key with
+                     this value (used when LRMS calls this service over a
+                     public URL). The bundled search UI does not send it, so
+                     leave it unset for local browsing.
 """
 
 from __future__ import annotations
 
+import hmac
 import os
 import re
 import sqlite3
@@ -21,8 +27,8 @@ from pathlib import Path
 from typing import Literal, Optional
 from urllib.parse import quote
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Response
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -30,6 +36,7 @@ ROOT_DIR = BASE_DIR.parent
 DB_PATH = Path(os.environ.get("GAZETTE_DB", BASE_DIR / "gazettes.db")).expanduser().resolve()
 PDF_DIR = Path(os.environ.get("GAZETTE_PDF_DIR", ROOT_DIR / "data" / "pdfs")).expanduser().resolve()
 PDF_BASE_URL = os.environ.get("GAZETTE_PDF_BASE_URL", "").rstrip("/")
+API_KEY = os.environ.get("GAZETTE_API_KEY", "").strip()
 
 if not DB_PATH.exists():
     raise RuntimeError(
@@ -43,6 +50,16 @@ app = FastAPI(
     version="1.0.0",
 )
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+
+
+@app.middleware("http")
+async def require_api_key(request: Request, call_next):
+    """Optional shared-key guard for machine clients such as LRMS."""
+    if API_KEY and request.url.path.startswith(("/api/", "/pdfs/")):
+        supplied = request.headers.get("x-api-key", "")
+        if not hmac.compare_digest(supplied.encode(), API_KEY.encode()):
+            return JSONResponse({"detail": "Invalid or missing API key"}, status_code=401)
+    return await call_next(request)
 
 PDF_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.pdf$")
 FTS_TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
@@ -223,6 +240,120 @@ def list_gazettes(
         "pages": (total + page_size - 1) // page_size if total else 0,
         "sort": sort,
         "took_ms": took_ms,
+    }
+
+
+# --------------------------------------------------------------------------
+# Land-record matching (used by LRMS Land Master)
+# --------------------------------------------------------------------------
+
+GU_DIGITS = str.maketrans("0123456789", "૦૧૨૩૪૫૬૭૮૯")
+NEAR_WINDOW = 30  # tokens; acquisition tables put "Village: X" ~10-25 tokens above the rows
+MATCH_TIERS = ("survey", "document", "village")
+
+
+def fts_phrase(text: str) -> Optional[str]:
+    """A quoted FTS5 phrase from free text (tokens only, so it is injection-safe)."""
+    tokens = FTS_TOKEN_RE.findall(text or "")
+    return '"' + " ".join(tokens) + '"' if tokens else None
+
+
+def split_list(value: Optional[str], limit: int = 10) -> list[str]:
+    seen: list[str] = []
+    for part in (value or "").split(","):
+        part = part.strip()
+        if part and part not in seen:
+            seen.append(part)
+    return seen[:limit]
+
+
+@app.get("/api/land-match")
+def land_match(
+    response: Response,
+    village: Optional[str] = Query(None, max_length=120, description="English village name"),
+    village_gu: Optional[str] = Query(None, max_length=120, description="Gujarati village name"),
+    taluka: Optional[str] = Query(None, max_length=120),
+    numbers: Optional[str] = Query(None, max_length=400, description="comma-separated block/survey numbers"),
+    limit: int = Query(25, ge=1, le=100),
+    db: sqlite3.Connection = Depends(get_db),
+):
+    """Gazettes that mention a land record, strongest evidence first.
+
+    Tiers:
+      survey   - the village name within NEAR_WINDOW tokens of a block/survey no.
+      document - village and number both in the document, but far apart
+      village  - the village is mentioned (English name needs the taluka too,
+                 since short English names also occur in personal addresses)
+    Numbers are tried in Latin and Gujarati digits, the village in both scripts.
+    """
+    started = time.perf_counter()
+    villages = [p for p in (fts_phrase(village), fts_phrase(village_gu)) if p]
+    if not villages:
+        raise HTTPException(status_code=400, detail="village or village_gu is required")
+
+    nums: list[str] = []
+    for n in split_list(numbers):
+        for variant in (n, n.translate(GU_DIGITS)):
+            phrase = fts_phrase(variant)
+            if phrase and phrase not in nums:
+                nums.append(phrase)
+
+    queries: dict[str, Optional[str]] = {"survey": None, "document": None, "village": None}
+    if nums:
+        queries["survey"] = " OR ".join(
+            f"NEAR({v} {n}, {NEAR_WINDOW})" for v in villages for n in nums
+        )
+        queries["document"] = "({}) AND ({})".format(" OR ".join(villages), " OR ".join(nums))
+    village_terms = []
+    en, gu, tal = fts_phrase(village), fts_phrase(village_gu), fts_phrase(taluka)
+    if en:
+        village_terms.append(f"({en} AND {tal})" if tal else en)
+    if gu:
+        village_terms.append(gu)
+    queries["village"] = " OR ".join(village_terms)
+
+    seen: set[int] = set()
+    tiers: dict[str, dict] = {}
+    for tier in MATCH_TIERS:
+        match = queries[tier]
+        if not match:
+            tiers[tier] = {"total": 0, "items": []}
+            continue
+        exclude = ""
+        params: dict = {"match": match, "limit": limit}
+        if seen:
+            exclude = f" AND g.id NOT IN ({','.join(str(i) for i in seen)})"
+        total = db.execute(
+            f"SELECT COUNT(*) FROM gazettes g JOIN gazettes_fts f ON f.rowid = g.id "
+            f"WHERE gazettes_fts MATCH :match{exclude}",
+            params,
+        ).fetchone()[0]
+        rows = db.execute(
+            f"SELECT g.*, snippet(gazettes_fts, 6, '[[', ']]', '…', 42) AS snippet "
+            f"FROM gazettes g JOIN gazettes_fts f ON f.rowid = g.id "
+            f"WHERE gazettes_fts MATCH :match{exclude} "
+            f"ORDER BY g.published_date DESC, g.id DESC LIMIT :limit",
+            params,
+        ).fetchall()
+        # The dedup set must cover every hit in this tier, not only the page shown.
+        seen.update(
+            r[0] for r in db.execute(
+                f"SELECT g.id FROM gazettes g JOIN gazettes_fts f ON f.rowid = g.id "
+                f"WHERE gazettes_fts MATCH :match{exclude}",
+                {"match": match},
+            ).fetchall()
+        )
+        tiers[tier] = {"total": total, "items": [{**serialize(r), "tier": tier} for r in rows]}
+
+    response.headers["Cache-Control"] = "public, max-age=60"
+    return {
+        "village": village,
+        "village_gu": village_gu,
+        "taluka": taluka,
+        "numbers": split_list(numbers),
+        "tiers": tiers,
+        "total": sum(t["total"] for t in tiers.values()),
+        "took_ms": round((time.perf_counter() - started) * 1000, 1),
     }
 
 
