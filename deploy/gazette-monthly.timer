@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the gazette update on the 1st of every month, 02:00 IST
+
+[Timer]
+OnCalendar=*-*-01 02:00:00 Asia/Kolkata
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

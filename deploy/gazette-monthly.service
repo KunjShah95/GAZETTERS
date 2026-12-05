@@ -1,0 +1,15 @@
+[Unit]
+Description=Monthly gazette update (scrape last 45 days, rebuild index, push to R2)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=@APP_USER@
+WorkingDirectory=@APP_DIR@
+EnvironmentFile=@APP_DIR@/.env
+# Keep the disk small: PDFs live in R2 once uploaded (text stays cached in text.db).
+Environment=R2_PRUNE_LOCAL=1
+ExecStart=@APP_DIR@/.venv/bin/python monthly_update.py
+TimeoutStartSec=12h
+Nice=10
