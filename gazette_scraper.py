@@ -761,10 +761,17 @@ def download_pdfs(
             continue
         todo.append(idx)
 
+    pending_total = len(todo)
+    if getattr(args, "pdf_limit", 0):
+        todo = todo[: args.pdf_limit]
+
     save_rows(csv_path, rows)
     log.info(
-        "PDF phase: %d to download, %d already present, %d without a link",
-        len(todo), counts["exists"], counts["no_link"],
+        "PDF phase: %d to download%s, %d already present, %d without a link",
+        len(todo),
+        f" (of {pending_total} pending)" if pending_total != len(todo) else "",
+        counts["exists"],
+        counts["no_link"],
     )
     if not todo:
         return
@@ -906,6 +913,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--timeout", type=float, default=60.0, help="HTTP timeout in seconds")
     p.add_argument("--metadata-only", action="store_true", help="build the index but do not download PDFs")
     p.add_argument("--pdf-only", action="store_true", help="only download PDFs for an existing index")
+    p.add_argument("--pdf-limit", type=int, default=0,
+                   help="download at most N PDFs this run (0 = all; for disk-limited batching)")
     p.add_argument("--force-pdfs", action="store_true", help="re-download PDFs even if a valid file exists")
     p.add_argument("--fresh", action="store_true", help="archive old output and start from scratch")
     p.add_argument("--no-excel", action="store_true", help="skip the .xlsx export")
@@ -920,6 +929,8 @@ def validate_args(p: argparse.ArgumentParser, args: argparse.Namespace) -> None:
         p.error("--workers must be positive")
     if args.retries <= 0:
         p.error("--retries must be positive")
+    if args.pdf_limit < 0:
+        p.error("--pdf-limit cannot be negative")
     if args.delay < 0 or args.pdf_delay < 0:
         p.error("delays cannot be negative")
     if bool(args.from_date) != bool(args.to_date):
