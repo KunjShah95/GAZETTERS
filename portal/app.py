@@ -8,10 +8,16 @@ Run from the project root:
 Environment variables:
     GAZETTE_DB       path to the SQLite database (default: portal/gazettes.db)
     GAZETTE_PDF_DIR  folder containing the PDFs (default: data/pdfs)
+    GAZETTE_PDF_BASE_URL  public CDN/bucket base for PDF links (optional)
+    GAZETTE_API_KEY  if set, /api/* and /pdfs/* require header X-API-Key with
+                     this value (used when LRMS calls this service over a
+                     public URL). The bundled search UI does not send it, so
+                     leave it unset for local browsing.
 """
 
 from __future__ import annotations
 
+import hmac
 import os
 import re
 import sqlite3
@@ -21,15 +27,18 @@ from pathlib import Path
 from typing import Literal, Optional
 from urllib.parse import quote
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Response
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
+
+from portal import land_match as land_match_lib
 
 BASE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = BASE_DIR.parent
 DB_PATH = Path(os.environ.get("GAZETTE_DB", BASE_DIR / "gazettes.db")).expanduser().resolve()
 PDF_DIR = Path(os.environ.get("GAZETTE_PDF_DIR", ROOT_DIR / "data" / "pdfs")).expanduser().resolve()
 PDF_BASE_URL = os.environ.get("GAZETTE_PDF_BASE_URL", "").rstrip("/")
+API_KEY = os.environ.get("GAZETTE_API_KEY", "").strip()
 
 if not DB_PATH.exists():
     raise RuntimeError(
@@ -43,6 +52,16 @@ app = FastAPI(
     version="1.0.0",
 )
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+
+
+@app.middleware("http")
+async def require_api_key(request: Request, call_next):
+    """Optional shared-key guard for machine clients such as LRMS."""
+    if API_KEY and request.url.path.startswith(("/api/", "/pdfs/")):
+        supplied = request.headers.get("x-api-key", "")
+        if not hmac.compare_digest(supplied.encode(), API_KEY.encode()):
+            return JSONResponse({"detail": "Invalid or missing API key"}, status_code=401)
+    return await call_next(request)
 
 PDF_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.pdf$")
 FTS_TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
@@ -226,6 +245,201 @@ def list_gazettes(
     }
 
 
+# --------------------------------------------------------------------------
+# Land-record matching (used by LRMS Land Master)
+# --------------------------------------------------------------------------
+
+GU_DIGITS = str.maketrans("0123456789", "૦૧૨૩૪૫૬૭૮૯")
+MATCH_TIERS = land_match_lib.TIER_ORDER
+CORPUS = land_match_lib.GazetteCorpus(DB_PATH)
+KIND_ORDER = {"land": 0, "mention": 1, "address": 2}
+
+
+def fts_phrase(text: str) -> Optional[str]:
+    """A quoted FTS5 phrase from free text (tokens only, so it is injection-safe)."""
+    tokens = FTS_TOKEN_RE.findall(text or "")
+    return '"' + " ".join(tokens) + '"' if tokens else None
+
+
+def split_list(value: Optional[str], limit: int = 10) -> list[str]:
+    seen: list[str] = []
+    for part in (value or "").split(","):
+        part = part.strip()
+        if part and part not in seen:
+            seen.append(part)
+    return seen[:limit]
+
+
+@app.get("/api/land-match")
+def land_match(
+    response: Response,
+    village: Optional[str] = Query(None, max_length=120, description="English village name"),
+    village_gu: Optional[str] = Query(None, max_length=120, description="Gujarati village name"),
+    taluka: Optional[str] = Query(None, max_length=120),
+    taluka_gu: Optional[str] = Query(None, max_length=120, description="Gujarati taluka name"),
+    district: Optional[str] = Query(None, max_length=120),
+    district_gu: Optional[str] = Query(None, max_length=120, description="Gujarati district name"),
+    numbers: Optional[str] = Query(None, max_length=400, description="comma-separated block/survey numbers"),
+    limit: int = Query(25, ge=1, le=100),
+    db: sqlite3.Connection = Depends(get_db),
+):
+    """Gazettes that mention a land record, strongest evidence first.
+
+    Matching runs on a normalised copy of every gazette body (portal/land_match.py):
+    Gujarati and Latin digits are the same, and the vowel signs that PDF
+    extraction breaks off are repaired, so "22/૧", "૨૨/૧" and "22/1" all match.
+    A village mention followed by another taluka/district label ("Ta. Talod",
+    "જિ. નવસારી") is a same-named village elsewhere and is skipped.
+
+    Tiers:
+      survey   - a block/survey no. within a short distance of the village name,
+                 in text that does not read as a personal address list
+                 (the parent survey no., e.g. 497 for 497/2, counts at a shorter distance)
+      document - village and number both in the gazette, but far apart
+      village  - the village is mentioned (an English name alone needs the taluka too)
+    Within a tier, gazettes whose text around the hit reads as a land notice
+    (acquisition, survey schedule, hectares, TP scheme ...) rank above ones
+    that read as a personal address list.
+    """
+    started = time.perf_counter()
+    if not (village or village_gu):
+        raise HTTPException(status_code=400, detail="village or village_gu is required")
+    raw_numbers = split_list(numbers)
+    needles = land_match_lib.build_needles(
+        village, village_gu, taluka, raw_numbers,
+        taluka_gu=taluka_gu, district=district, district_gu=district_gu,
+    )
+
+    matches: list[land_match_lib.DocMatch] = []
+    norm_bodies: dict[int, str] = {}
+    for doc_id, body in CORPUS.candidates(db, needles):
+        m = land_match_lib.match_document(doc_id, body, needles)
+        if m:
+            matches.append(m)
+            norm_bodies[doc_id] = body
+
+    by_id = {}
+    if matches:
+        ids = [m.doc_id for m in matches]
+        for chunk_start in range(0, len(ids), 500):
+            chunk = ids[chunk_start:chunk_start + 500]
+            marks = ",".join("?" * len(chunk))
+            for row in db.execute(f"SELECT * FROM gazettes WHERE id IN ({marks})", chunk):
+                by_id[row["id"]] = row
+
+    highlight = list(needles.village_pats) + ([needles.english] if needles.english else [])
+    for n in needles.numbers:
+        highlight.append(n.full)
+        if n.base is not None:
+            highlight.append(n.base)
+
+    tiers: dict[str, dict] = {}
+    for tier in MATCH_TIERS:
+        in_tier = [m for m in matches if m.tier == tier and m.doc_id in by_id]
+        # Stable two-pass sort: newest first, then land notices above mentions
+        # above address lists, exact numbers above parent numbers, by relevance.
+        in_tier.sort(key=lambda m: by_id[m.doc_id]["published_date"] or "", reverse=True)
+        in_tier.sort(key=lambda m: (KIND_ORDER[m.reading.kind], m.via_parent, -m.reading.relevance))
+        items = []
+        for m in in_tier[:limit]:
+            row = by_id[m.doc_id]
+            item = serialize(row)
+            item["snippet"] = land_match_lib.snippet_from(row["body"] or "", norm_bodies.get(m.doc_id, ""), m.anchor, m.anchor_len, highlight) or None
+            item.update({
+                "tier": tier,
+                "relevance": m.reading.relevance,
+                "kind": m.reading.kind,
+                "reasons": m.reading.reasons,
+                "matched_numbers": m.matched_numbers,
+                "via_parent": m.via_parent,
+            })
+            items.append(item)
+        tiers[tier] = {
+            "total": len(in_tier),
+            "land": sum(1 for m in in_tier if m.reading.kind == "land"),
+            "address": sum(1 for m in in_tier if m.reading.kind == "address"),
+            "items": items,
+        }
+
+    response.headers["Cache-Control"] = "public, max-age=60"
+    return {
+        "village": village,
+        "village_gu": village_gu,
+        "taluka": taluka,
+        "numbers": raw_numbers,
+        "number_variants": {n.raw: n.variants for n in needles.numbers},
+        "tiers": tiers,
+        "total": sum(t["total"] for t in tiers.values()),
+        "land_total": sum(t["land"] for t in tiers.values()),
+        "address_total": sum(t["address"] for t in tiers.values()),
+        "took_ms": round((time.perf_counter() - started) * 1000, 1),
+    }
+
+
+
+@app.get("/api/gazettes/{uid}/excerpt")
+def gazette_excerpt(
+    uid: str,
+    village: Optional[str] = Query(None, max_length=120),
+    village_gu: Optional[str] = Query(None, max_length=120),
+    taluka: Optional[str] = Query(None, max_length=120),
+    taluka_gu: Optional[str] = Query(None, max_length=120),
+    district: Optional[str] = Query(None, max_length=120),
+    district_gu: Optional[str] = Query(None, max_length=120),
+    numbers: Optional[str] = Query(None, max_length=400),
+    radius: int = Query(2500, ge=500, le=6000, description="chars of text kept on each side of the match"),
+    db: sqlite3.Connection = Depends(get_db),
+):
+    """The part of one gazette that concerns one land record, for AI reading.
+
+    Runs the same matcher as /api/land-match on this gazette only, so an
+    excerpt exists only where the record really matched (404 "not_matched"
+    otherwise), and cuts the original text around the strongest hit: the
+    village/number of interest are wrapped in [[ ]]. Keeps the AI input small
+    (a few thousand chars instead of a whole PDF) and on the right page.
+    """
+    if not (village or village_gu):
+        raise HTTPException(status_code=400, detail="village or village_gu is required")
+    row = db.execute("SELECT * FROM gazettes WHERE uid = ?", (uid,)).fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Gazette not found")
+    original = row["body"] or ""
+    base = serialize(row)
+    if not original.strip():
+        # Scanned PDF without a text layer: nothing to read until OCR.
+        return {**base, "text_available": False, "matched": False, "excerpt": None}
+
+    norm_row = db.execute("SELECT body FROM gazettes_norm WHERE id = ?", (row["id"],)).fetchone()
+    norm_body = norm_row["body"] if norm_row else land_match_lib.normalize(original)
+    needles = land_match_lib.build_needles(
+        village, village_gu, taluka, split_list(numbers),
+        taluka_gu=taluka_gu, district=district, district_gu=district_gu,
+    )
+    m = land_match_lib.match_document(row["id"], norm_body, needles)
+    if m is None:
+        raise HTTPException(status_code=404, detail="not_matched")
+
+    highlight = list(needles.village_pats) + ([needles.english] if needles.english else [])
+    for n in needles.numbers:
+        highlight.append(n.full)
+        if n.base is not None:
+            highlight.append(n.base)
+    excerpt = land_match_lib.snippet_from(original, norm_body, m.anchor, m.anchor_len, highlight, radius=radius)
+    return {
+        **base,
+        "text_available": True,
+        "matched": True,
+        "tier": m.tier,
+        "kind": m.reading.kind,
+        "relevance": m.reading.relevance,
+        "reasons": m.reading.reasons,
+        "matched_numbers": m.matched_numbers,
+        "via_parent": m.via_parent,
+        "body_chars": len(original),
+        "excerpt": excerpt,
+    }
+
+
 @app.get("/api/meta")
 def meta(response: Response, db: sqlite3.Connection = Depends(get_db)):
     def facet(column: str, order: str = "count") -> list[dict]:
@@ -288,6 +502,27 @@ def get_gazette(uid: str, db: sqlite3.Connection = Depends(get_db)):
     return serialize(row)
 
 
+_R2 = None
+
+
+def r2_pdf_link(name: str, download: bool) -> Optional[str]:
+    """Presigned R2 link for a PDF whose local copy was pruned, or None (R2 not configured)."""
+    global _R2
+    import sys
+
+    if str(ROOT_DIR) not in sys.path:
+        sys.path.insert(0, str(ROOT_DIR))
+    try:
+        import r2_store
+    except ImportError:
+        return None
+    if not r2_store.configured():
+        return None
+    if _R2 is None:
+        _R2 = r2_store.client()
+    return r2_store.presign_pdf(_R2, r2_store.bucket_name(), name, download)
+
+
 @app.get("/pdfs/{filename}")
 def serve_pdf(filename: str, download: bool = False):
     name = os.path.basename(filename.replace("\\", "/"))
@@ -295,6 +530,13 @@ def serve_pdf(filename: str, download: bool = False):
         raise HTTPException(status_code=404, detail="PDF not found")
     path = PDF_DIR / name
     if not path.is_file():
+        if PDF_BASE_URL:
+            # Local copy pruned after upload to R2; send the client to the bucket.
+            return RedirectResponse(f"{PDF_BASE_URL}/{quote(name)}", status_code=302)
+        signed = r2_pdf_link(name, download)
+        if signed:
+            # Private bucket: a 10-minute presigned link (never cached).
+            return RedirectResponse(signed, status_code=302, headers={"Cache-Control": "no-store"})
         raise HTTPException(status_code=404, detail="PDF not found")
 
     headers = {"Cache-Control": "public, max-age=86400"}

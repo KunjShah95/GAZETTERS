@@ -29,3 +29,27 @@ desktop.ini
 
 # Partial downloads
 *.part
+
+# Index builds in progress / rollback copy (refresh_index.bat, portal/swap_db.py)
+portal/gazettes_new.db
+portal/gazettes_prev.db
+data/run_44k.log
+
+# Monthly update working folder and logs
+data/monthly/
+data/monthly_update.log
+data/monthly_update.lock
+!.env.example
+
+# Data lives in R2 (pulled on the VPS by r2_store.py pull-index), not in git.
+# Untrack once when committing: git rm --cached portal/gazettes.db portal/text.db data/gazette_index.csv
+portal/gazettes.db
+portal/text.db
+portal/gazettes_prev.db
+data/gazette_index.csv
+data/.r2_index_etags.json
+data/*.log
+data/watchdog.log
+data_10k/
+data_10k_*.log
+data/state.json

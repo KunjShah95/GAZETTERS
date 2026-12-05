@@ -25,12 +25,17 @@ DEFAULT_DB = Path(__file__).resolve().parent / "gazettes.db"
 DEFAULT_TEXT_DB = Path(__file__).resolve().parent / "text.db"
 DEFAULT_PDF_DIR = ROOT / "data" / "pdfs"
 
+sys.path.insert(0, str(ROOT))
+from portal.land_match import normalize  # noqa: E402  (same normal form the matcher uses)
+
 log = logging.getLogger("build_db")
 
 SCHEMA = """
 PRAGMA journal_mode = WAL;
 PRAGMA synchronous = NORMAL;
 
+DROP TABLE IF EXISTS norm_fts;
+DROP TABLE IF EXISTS gazettes_norm;
 DROP TABLE IF EXISTS gazettes_fts;
 DROP TABLE IF EXISTS gazettes;
 DROP TABLE IF EXISTS meta;
@@ -76,6 +81,22 @@ CREATE VIRTUAL TABLE gazettes_fts USING fts5(
     content = 'gazettes',
     content_rowid = 'id',
     tokenize = 'unicode61 remove_diacritics 2'
+);
+
+-- Land-record matching (portal/land_match.py): each body in the matcher's
+-- normal form (digits unified, broken Gujarati signs repaired), with its own
+-- FTS index to pick candidate gazettes. Keeps the matcher on disk, so memory
+-- does not grow with the index (44k gazettes = ~300 MB of text).
+CREATE TABLE gazettes_norm (
+    id   INTEGER PRIMARY KEY,                -- = gazettes.id
+    body TEXT NOT NULL
+);
+
+CREATE VIRTUAL TABLE norm_fts USING fts5(
+    body,
+    content = 'gazettes_norm',
+    content_rowid = 'id',
+    tokenize = 'unicode61 remove_diacritics 0'
 );
 
 CREATE TABLE meta (
@@ -171,6 +192,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         pdf_file = os.path.basename((row.get("pdf_file") or "").strip().replace("\\", "/"))
         path = pdf_dir / pdf_file if pdf_file else None
         has_pdf = bool(pdf_file and path and valid_pdf(path))
+        if pdf_file and not has_pdf and (row.get("pdf_status") or "").strip() == "r2":
+            # Local copy was pruned after upload; the PDF lives in the R2 bucket.
+            has_pdf = True
         if pdf_file and not has_pdf:
             missing_pdf += 1
 
@@ -225,9 +249,15 @@ def main(argv: Optional[list[str]] = None) -> int:
                 content,
             ),
         )
+        if content:
+            conn.execute(
+                "INSERT INTO gazettes_norm(id, body) VALUES (last_insert_rowid(), ?)",
+                (normalize(content),),
+            )
         inserted += 1
 
     conn.execute("INSERT INTO gazettes_fts(gazettes_fts) VALUES('rebuild')")
+    conn.execute("INSERT INTO norm_fts(norm_fts) VALUES('rebuild')")
 
     today = datetime.now().isoformat(timespec="seconds")
     meta = {

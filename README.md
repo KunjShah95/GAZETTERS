@@ -32,9 +32,71 @@ Open <http://127.0.0.1:8000>. Or use the batch files: run
 then `run_portal.bat` to start the server. Stop the server before re-running
 `setup_portal.bat`, because it recreates the database.
 
-The current 2,000-record snapshot covers 22 Oct – 3 Dec 2026, with 2,000 PDFs
-and 2,000 text-indexed documents. Try searches like `land acquisition`,
-`reservation`, `Revenue`, or an issue number.
+The committed snapshot covers 2,000 records (22 Oct – 3 Dec 2026). Try
+searches like `land acquisition`, `reservation`, `Revenue`, or an issue number.
+
+### Growing to 44k and refreshing
+
+```powershell
+run_44k.bat          # scrape to 44,000 (resumable), then refresh_index.bat
+refresh_index.bat    # rebuild from data\ and swap it in while the portal runs
+```
+
+`refresh_index.bat` builds into `portal/gazettes_new.db`, extracts text for new
+PDFs (cached in `portal/text.db`), rebuilds, then `portal/swap_db.py` replaces
+the live index (previous one kept as `portal/gazettes_prev.db`). Progress:
+`data/scraper.log`, milestones in `data/run_44k.log`.
+
+At 44k the databases outgrow GitHub's 100 MB file limit (~1 GB index, ~300 MB
+text), so they cannot be committed like the 2k snapshot.
+
+### Cloudflare R2 storage and monthly updates
+
+PDFs and the index are stored in the R2 bucket **`gazattes`** (R2 bucket names
+must be lowercase). Copy `.env.example` to `.env` and fill in the R2 token, then:
+
+```powershell
+py r2_store.py create-bucket   # once (token needs Admin Read & Write)
+py r2_store.py check           # credentials + bucket reachable
+py r2_store.py sync-pdfs       # upload data\pdfs (only missing files)
+py r2_store.py upload-index    # CSV + gazettes.db + text.db -> index/
+```
+
+Bucket layout: `pdfs/<file>.pdf`, `index/…`, `index/history/<date>/gazette_index.csv`.
+Make the bucket public (r2.dev or a custom domain) and set
+`GAZETTE_PDF_BASE_URL=<public url>/pdfs` on the portal so links go straight to R2.
+With `R2_PRUNE_LOCAL=1` local PDFs are deleted once confirmed in R2; their CSV
+rows get `pdf_status=r2`, so the index keeps them and the scraper won't re-download.
+
+`monthly_update.bat` (scheduled task **GazetteMonthlyUpdate**, 02:00 on the 1st,
+created by `register_monthly_task.bat`) scrapes the last 45 days into
+`data/monthly/`, merges new gazettes into `data/gazette_index.csv`, downloads
+their PDFs, runs `refresh_index.bat`, then syncs to R2. Log:
+`data/monthly_update.log`. It refuses to run while another scraper is running.
+
+### Used by LRMS
+
+LRMS (Land Master → record Output → **Gazettes** tab, and the `/gazettes`
+page) calls this service server-side via `GAZETTE_API_URL`:
+
+- `GET /api/gazettes` — full-text + filter search
+- `GET /api/meta` — facets
+- `GET /api/land-match?village=&village_gu=&taluka=&taluka_gu=&district=&district_gu=&numbers=`
+  — gazettes that mention one land record (`portal/land_match.py`, tests:
+  `py -m unittest portal.test_land_match`). Tiers: `survey` (a block/survey
+  no. near the village name; parent no. 497 for 497/2 at a shorter distance),
+  `document` (both in the same gazette), `village` (village only). Matching
+  runs on a normalised copy of each body (`gazettes_norm` + `norm_fts`, built
+  by `build_db.py`): Latin = Gujarati digits, and the Gujarati signs PDF
+  extraction breaks are repaired. A village followed by another taluka/district
+  label ("Ta. Talod") is skipped. Each hit is read as `land` / `mention` /
+  `address` from the vocabulary around it, with `relevance` and `reasons`.
+- `GET /pdfs/{file}` — proxied by LRMS so the key stays server-side
+
+Set `GAZETTE_API_KEY` on this service (and the same value in LRMS) when it is
+reachable from the internet; requests to `/api/*` and `/pdfs/*` then need the
+`X-API-Key` header. The bundled UI does not send it, so leave it unset for
+local browsing.
 
 For the 44k scaling plan, loading data into another website, query/load
 balancing and the RAG phase, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
@@ -43,6 +105,36 @@ balancing and the RAG phase, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 > The prebuilt SQLite databases are committed, so search works immediately, but
 > PDF links will 404 until you restore the files:
 > `py gazette_scraper.py --out data --pdf-only`.
+
+## Running on a VPS (data in R2)
+
+The PC that runs the big scrape pushes everything to the R2 bucket
+(`push_44k.bat`: PDFs + `index/gazette_index.csv`, `index/gazettes.db`,
+`index/text.db`). The VPS holds only the code; it pulls the data from R2.
+
+1. Pick an India region (Mumbai); the e-Gazette site may refuse foreign
+   datacenter IPs. 2 vCPU / 4 GB RAM / 40 GB disk is plenty, since PDFs live in R2.
+2. `git clone` the code to `/opt/gazetters` and create `.env` from
+   `.env.example` with the `R2_*` keys and a long random `GAZETTE_API_KEY`.
+3. `sudo DOMAIN=gazettes.example.com EMAIL=you@example.com bash deploy/setup_vps.sh`
+   installs Python + nginx, runs `r2_store.py pull-index`, starts
+   `gazette-portal.service` (uvicorn on 127.0.0.1:8000 behind nginx + HTTPS)
+   and enables `gazette-monthly.timer` (1st of each month, 02:00 IST).
+4. In Vercel (LRMS): `GAZETTE_API_URL=https://<domain>`, `GAZETTE_API_KEY=<same key>`.
+
+Monthly on the VPS, `monthly_update.py` scrapes the last 45 days, merges,
+downloads the new PDFs, rebuilds with `refresh_index.py` (the cross-platform
+twin of `refresh_index.bat`), uploads the new PDFs + index to R2, and prunes the
+local PDF copies (`R2_PRUNE_LOCAL=1`). LRMS re-checks every Land Master record
+against the new index over the next night (its daily `/api/gazettes/rescan`).
+
+PDFs whose local copy is gone are served through 10-minute presigned R2 links
+(`/pdfs/<file>` answers 302), so the bucket can stay private.
+
+Once the VPS is live, it is the only writer: disable the Windows task
+(`schtasks /Change /TN GazetteMonthlyUpdate /DISABLE`), or the two would race on
+the bucket. To move a newer index built elsewhere onto the VPS, upload it to R2
+and run `python r2_store.py pull-index --if-changed` there.
 
 ## What the scraper produces
 

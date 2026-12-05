@@ -1,0 +1,21 @@
+{
+  "_about": "Hand-checked record/gazette pairs. survey_hit = the gazette lists THIS record's survey/block no. for THIS village. Add a case every time staff mark a match right or wrong. Run: py -m portal.eval_land_match",
+  "cases": [
+    {"id": "baiyak-204p2", "uid": "cb08d243332a888caf8aa1c2a0fc64f2", "village": "Baiyak", "taluka": "Vav", "district": "Vav-Tharad", "numbers": ["204/P2"], "survey_hit": true,
+     "note": "Acquisition schedule row: Village Baiyak, 204/P2, 00-09-08 (SSNNL)"},
+    {"id": "chharodi-432", "uid": "f844304c8d90e1857f9159da3a82ba4b", "village": "Chharodi", "village_gu": "છારોડી", "taluka": "Sanand", "district": "Ahmedabad", "numbers": ["432"], "survey_hit": true,
+     "note": "TP 142 boundary: મોજે છારોડી ... ૪૩૨ પૈકી"},
+    {"id": "chharodi-258-dodar", "uid": "f844304c8d90e1857f9159da3a82ba4b", "village": "Chharodi", "village_gu": "છારોડી", "taluka": "Sanand", "district": "Ahmedabad", "numbers": ["258"], "survey_hit": false,
+     "note": "258 is listed under મોજે: દોદર (neighbour village)"},
+    {"id": "khodiyar-148-shilaj-lake", "uid": "9c8c267f89ca7162dea6ce6a17b9e47e", "village": "Khodiyar", "village_gu": "ખોડીયાર", "taluka": "Ghatlodia", "district": "Ahmedabad", "numbers": ["148"], "survey_hit": false,
+     "note": "148 is a lake survey no. in SHILAJ in a lakes table"},
+    {"id": "kalana-28-tp-row", "uid": "c11bee1dd8eb9b255ef01ca0e4cc50a1", "village": "Kalana", "village_gu": "કલાણા", "taluka": "Sanand", "district": "Ahmedabad", "numbers": ["28"], "survey_hit": false,
+     "note": "28 is a serial/row no. in a TP-officer table (TP 144/145 Kalana). KNOWN MATCHER GAP; the AI two-key alert rule catches it"},
+    {"id": "lilapur-9-tp-row", "uid": "c11bee1dd8eb9b255ef01ca0e4cc50a1", "village": "Lilapur", "village_gu": "લીલાપુર", "taluka": "Ghatlodia", "district": "Ahmedabad", "numbers": ["9"], "survey_hit": false,
+     "note": "9 is a row no. (TP 236 Lilapur-Oganaj). KNOWN MATCHER GAP"},
+    {"id": "sarkhej-574-village-acq", "uid": "28d2cea37b78bb144467f18cd3ff6ddc", "village": "Sarkhej", "village_gu": "સરખેજ", "taluka": "Vejalpur", "district": "Ahmedabad", "numbers": ["574"], "survey_hit": false,
+     "note": "Acquisition in Sarkhej for the Aukaf depot; 574 not listed"},
+    {"id": "kudasan-244-tp18", "uid": "d223bd774200d4af758028a22da7e937", "village": "Kudasan", "village_gu": "કુડાસણ", "taluka": "Gandhinagar", "district": "Gandhinagar", "numbers": ["244"], "survey_hit": false,
+     "note": "Preliminary TP 18 sanction; village-level only"}
+  ]
+}

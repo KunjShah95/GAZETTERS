@@ -50,7 +50,13 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urljoin, urlparse
 
 import requests
+import socket
+import urllib3.util.connection as _urllib3_conn
 from bs4 import BeautifulSoup
+
+# The site publishes an IPv6 address that hangs on some networks; requests
+# tries it first and burns the whole timeout before falling back. Use IPv4.
+_urllib3_conn.allowed_gai_family = lambda: socket.AF_INET
 
 try:
     from tqdm import tqdm
@@ -742,6 +748,10 @@ def download_pdfs(
             continue
         filename = choose_filename(row)
         target = pdf_dir / filename
+        if not args.force_pdfs and row.get("pdf_status") == "r2" and row.get("pdf_file"):
+            # Already uploaded to R2 and the local copy was pruned.
+            counts["exists"] += 1
+            continue
         if not args.force_pdfs and is_valid_pdf(target):
             row["pdf_file"] = f"pdfs/{filename}"
             row["pdf_status"] = "exists"
