@@ -170,6 +170,17 @@ class Candidates(unittest.TestCase):
         self.assertEqual(self.ids(village='Bai"yak'), set())
 
 
+class NeighbourVillage(unittest.TestCase):
+    def test_number_listed_under_another_village_is_not_a_survey_hit(self):
+        body = lm.normalize("નગર રચના યોજના મોજે: છારોડી ના રે.સ.નં. ૪૨૭ પૈકી, ૪૩૨ પૈકી. "
+                            "મોજે: દોદર ના રે.સ.નં./બ્લોક નંબર નીચે મુજબ છે. ૨૫૮.")
+        needles = lm.build_needles("Chharodi", "છારોડી", "Sanand", ["258"])
+        m = lm.match_document(1, body, needles)
+        self.assertNotEqual(m.tier if m else None, "survey")
+        own = lm.match_document(1, body, lm.build_needles("Chharodi", "છારોડી", "Sanand", ["432"]))
+        self.assertEqual(own.tier, "survey")
+
+
 class SchemeIds(unittest.TestCase):
     def test_tp_fp_values_have_no_parent_number(self):
         for raw in ("26TP_FP-225", "TP26FP221", "TP 26 FP 221"):

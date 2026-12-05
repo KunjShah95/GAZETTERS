@@ -428,6 +428,25 @@ def _wrong_place(body: str, vend: int, needles: Needles) -> bool:
     return False
 
 
+# "મોજે: દોદર", "ગામ દોદર", "Village:- Dodar" — a village label inside a list.
+_VILLAGE_LABEL_RE = re.compile(r"(?:મોજે|મૌજે|મોજા|ગામ|village|vill\.|mouje|mauje)\s*[:\-–.]*\s*", re.IGNORECASE)
+
+
+def _foreign_village_between(body: str, lo: int, hi: int, needles: "Needles") -> bool:
+    """True when a village label naming ANOTHER village sits between our
+    village mention and the number: in "મોજે છારોડી ... ૪૩૨ પૈકી. મોજે: દોદર ...
+    ૨૫૮" the 258 belongs to Dodar, not Chharodi."""
+    for m in _VILLAGE_LABEL_RE.finditer(body, lo, hi):
+        following = body[m.end():m.end() + 60]
+        if not following.strip():
+            continue
+        ours = any(p.match(following) for p in needles.village_pats) or (
+            needles.english is not None and needles.english.match(following))
+        if not ours:
+            return True
+    return False
+
+
 def match_document(doc_id: int, body: str, needles: Needles) -> Optional[DocMatch]:
     if needles.precheck and not any(k in body for k in needles.precheck):
         return None
@@ -466,6 +485,9 @@ def match_document(doc_id: int, body: str, needles: Needles) -> Optional[DocMatc
                 for vpos, _vlen in villages:
                     delta = npos - vpos
                     if -before <= delta <= after:
+                        lo, hi = (vpos, npos) if delta >= 0 else (npos, vpos)
+                        if _foreign_village_between(body, lo, hi, needles):
+                            continue  # the number is listed under another village
                         reading = context(npos)
                         if reading.kind == "address":
                             continue
