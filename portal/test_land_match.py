@@ -181,6 +181,19 @@ class NeighbourVillage(unittest.TestCase):
         self.assertEqual(own.tier, "survey")
 
 
+class SchemeNames(unittest.TestCase):
+    def test_village_as_tp_scheme_name_anchors_no_survey_hit(self):
+        body = lm.normalize("નગર રચના યોજના નં. | ૧૨ | ૧૪૪ (કલાણા) | ૨૪.૦૬.૨૦૨૦ | ૨૮ | ૧૪૫ (કલાણા-શિયાવાડા)")
+        m = lm.match_document(1, body, lm.build_needles("Kalana", "કલાણા", "Sanand", ["28"]))
+        self.assertIsNotNone(m)
+        self.assertNotEqual(m.tier, "survey")
+
+    def test_plain_village_mention_still_works(self):
+        body = lm.normalize("મોજે કલાણા ના બ્લોક નં. ૨૮ ની જમીન સંપાદન")
+        m = lm.match_document(1, body, lm.build_needles("Kalana", "કલાણા", "Sanand", ["28"]))
+        self.assertEqual(m.tier, "survey")
+
+
 class SchemeIds(unittest.TestCase):
     def test_tp_fp_values_have_no_parent_number(self):
         for raw in ("26TP_FP-225", "TP26FP221", "TP 26 FP 221"):

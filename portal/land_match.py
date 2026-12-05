@@ -432,6 +432,18 @@ def _wrong_place(body: str, vend: int, needles: Needles) -> bool:
 _VILLAGE_LABEL_RE = re.compile(r"(?:મોજે|મૌજે|મોજા|ગામ|village|vill\.|mouje|mauje)\s*[:\-–.]*\s*", re.IGNORECASE)
 
 
+_SCHEME_OPEN_RE = re.compile(r"(?:[0-9]+(?:\s*/\s*[a-z઀-૿]{1,3})?|ટીપી|t\.?p\.?|યોજના)\s*\(\s*[^()]{0,40}$", re.IGNORECASE)
+
+
+def _scheme_name_mention(body: str, vpos: int, vlen: int) -> bool:
+    """True for a village written as a TP scheme's name: inside brackets that
+    directly follow a scheme number — "૧૪૪ (કલાણા)", "૨૩૬ (લીલાપુર-ઓગણજ)",
+    "TP 18 (Kudasan-Randesan)"."""
+    before = body[max(0, vpos - 60):vpos]
+    after = body[vpos + vlen:vpos + vlen + 60]
+    return bool(_SCHEME_OPEN_RE.search(before)) and ")" in after and "(" not in after.split(")")[0]
+
+
 def _foreign_village_between(body: str, lo: int, hi: int, needles: "Needles") -> bool:
     """True when a village label naming ANOTHER village sits between our
     village mention and the number: in "મોજે છારોડી ... ૪૩૨ પૈકી. મોજે: દોદર ...
@@ -474,6 +486,9 @@ def match_document(doc_id: int, body: str, needles: Needles) -> Optional[DocMatc
     # survey tier: a number close to a village mention, in text that does not
     # read as a personal address list (where "141" is a house or serial no.)
     best: Optional[DocMatch] = None
+    # "૧૪૪ (કલાણા)" names TP scheme 144, it does not list land in Kalana:
+    # nearby numbers there are scheme/serial nos., so it anchors no survey hit.
+    survey_villages = [v for v in villages if not _scheme_name_mention(body, v[0], v[1])]
     for needle in needles.numbers:
         for kind, pat, before, after in (
             ("full", needle.full, SURVEY_WINDOW_BEFORE, SURVEY_WINDOW_AFTER),
@@ -482,7 +497,7 @@ def match_document(doc_id: int, body: str, needles: Needles) -> Optional[DocMatc
             if pat is None:
                 continue
             for npos, nlen in _positions(pat, body):
-                for vpos, _vlen in villages:
+                for vpos, _vlen in survey_villages:
                     delta = npos - vpos
                     if -before <= delta <= after:
                         lo, hi = (vpos, npos) if delta >= 0 else (npos, vpos)
