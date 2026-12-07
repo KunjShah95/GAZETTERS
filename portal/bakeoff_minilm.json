@@ -1,0 +1,443 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "db": "C:\\GAZETTERS\\portal\\gazettes.db",
+  "embed_seconds": {
+    "documents": 28.98,
+    "queries": 4.74
+  },
+  "docs_per_second": 13.1,
+  "documents": 380,
+  "random_recall@10": 0.026316,
+  "overall": {
+    "queries": 80,
+    "recall@10": 0.15,
+    "mrr@10": 0.0532,
+    "no_hit": 0.85,
+    "median_rank": 84.0
+  },
+  "by_script": {
+    "gujarati": {
+      "queries": 43,
+      "recall@10": 0.093,
+      "mrr@10": 0.0446,
+      "no_hit": 0.907,
+      "median_rank": 109
+    },
+    "latin": {
+      "queries": 35,
+      "recall@10": 0.1714,
+      "mrr@10": 0.0484,
+      "no_hit": 0.8286,
+      "median_rank": 35
+    },
+    "mixed": {
+      "queries": 2,
+      "recall@10": 1.0,
+      "mrr@10": 0.3214,
+      "no_hit": 0.0,
+      "median_rank": 4.5
+    }
+  },
+  "ranks": [
+    {
+      "id": "lex-000",
+      "script": "latin",
+      "rank": 30
+    },
+    {
+      "id": "lex-001",
+      "script": "gujarati",
+      "rank": 109
+    },
+    {
+      "id": "lex-002",
+      "script": "gujarati",
+      "rank": 70
+    },
+    {
+      "id": "lex-003",
+      "script": "latin",
+      "rank": 65
+    },
+    {
+      "id": "lex-004",
+      "script": "latin",
+      "rank": 87
+    },
+    {
+      "id": "lex-005",
+      "script": "gujarati",
+      "rank": 336
+    },
+    {
+      "id": "lex-006",
+      "script": "latin",
+      "rank": 2
+    },
+    {
+      "id": "lex-007",
+      "script": "latin",
+      "rank": 29
+    },
+    {
+      "id": "lex-008",
+      "script": "latin",
+      "rank": 2
+    },
+    {
+      "id": "lex-009",
+      "script": "latin",
+      "rank": 156
+    },
+    {
+      "id": "lex-010",
+      "script": "gujarati",
+      "rank": 289
+    },
+    {
+      "id": "lex-011",
+      "script": "gujarati",
+      "rank": 162
+    },
+    {
+      "id": "lex-012",
+      "script": "gujarati",
+      "rank": 58
+    },
+    {
+      "id": "lex-013",
+      "script": "gujarati",
+      "rank": 136
+    },
+    {
+      "id": "lex-014",
+      "script": "gujarati",
+      "rank": 2
+    },
+    {
+      "id": "lex-015",
+      "script": "gujarati",
+      "rank": 210
+    },
+    {
+      "id": "lex-016",
+      "script": "gujarati",
+      "rank": 82
+    },
+    {
+      "id": "lex-017",
+      "script": "gujarati",
+      "rank": 62
+    },
+    {
+      "id": "lex-018",
+      "script": "gujarati",
+      "rank": 380
+    },
+    {
+      "id": "lex-019",
+      "script": "gujarati",
+      "rank": 251
+    },
+    {
+      "id": "lex-020",
+      "script": "gujarati",
+      "rank": 257
+    },
+    {
+      "id": "lex-021",
+      "script": "latin",
+      "rank": 20
+    },
+    {
+      "id": "lex-022",
+      "script": "gujarati",
+      "rank": 326
+    },
+    {
+      "id": "lex-023",
+      "script": "latin",
+      "rank": 6
+    },
+    {
+      "id": "lex-024",
+      "script": "latin",
+      "rank": 9
+    },
+    {
+      "id": "lex-025",
+      "script": "gujarati",
+      "rank": 208
+    },
+    {
+      "id": "lex-026",
+      "script": "latin",
+      "rank": 89
+    },
+    {
+      "id": "lex-027",
+      "script": "gujarati",
+      "rank": 314
+    },
+    {
+      "id": "lex-028",
+      "script": "gujarati",
+      "rank": 67
+    },
+    {
+      "id": "lex-029",
+      "script": "latin",
+      "rank": 272
+    },
+    {
+      "id": "lex-030",
+      "script": "latin",
+      "rank": 23
+    },
+    {
+      "id": "lex-031",
+      "script": "latin",
+      "rank": 84
+    },
+    {
+      "id": "lex-032",
+      "script": "gujarati",
+      "rank": 262
+    },
+    {
+      "id": "lex-033",
+      "script": "gujarati",
+      "rank": 74
+    },
+    {
+      "id": "lex-034",
+      "script": "gujarati",
+      "rank": 99
+    },
+    {
+      "id": "lex-035",
+      "script": "gujarati",
+      "rank": 90
+    },
+    {
+      "id": "lex-036",
+      "script": "latin",
+      "rank": 4
+    },
+    {
+      "id": "lex-037",
+      "script": "latin",
+      "rank": 374
+    },
+    {
+      "id": "lex-038",
+      "script": "gujarati",
+      "rank": 362
+    },
+    {
+      "id": "lex-039",
+      "script": "gujarati",
+      "rank": 41
+    },
+    {
+      "id": "lex-040",
+      "script": "latin",
+      "rank": 32
+    },
+    {
+      "id": "lex-041",
+      "script": "gujarati",
+      "rank": 43
+    },
+    {
+      "id": "lex-042",
+      "script": "latin",
+      "rank": 20
+    },
+    {
+      "id": "lex-043",
+      "script": "gujarati",
+      "rank": 207
+    },
+    {
+      "id": "lex-044",
+      "script": "mixed",
+      "rank": 7
+    },
+    {
+      "id": "lex-045",
+      "script": "gujarati",
+      "rank": 1
+    },
+    {
+      "id": "lex-046",
+      "script": "gujarati",
+      "rank": 77
+    },
+    {
+      "id": "lex-047",
+      "script": "gujarati",
+      "rank": 231
+    },
+    {
+      "id": "lex-048",
+      "script": "gujarati",
+      "rank": 129
+    },
+    {
+      "id": "lex-049",
+      "script": "latin",
+      "rank": 12
+    },
+    {
+      "id": "lex-050",
+      "script": "latin",
+      "rank": 160
+    },
+    {
+      "id": "lex-051",
+      "script": "gujarati",
+      "rank": 52
+    },
+    {
+      "id": "lex-052",
+      "script": "gujarati",
+      "rank": 235
+    },
+    {
+      "id": "lex-053",
+      "script": "latin",
+      "rank": 134
+    },
+    {
+      "id": "lex-054",
+      "script": "gujarati",
+      "rank": 210
+    },
+    {
+      "id": "lex-055",
+      "script": "latin",
+      "rank": 277
+    },
+    {
+      "id": "lex-056",
+      "script": "gujarati",
+      "rank": 323
+    },
+    {
+      "id": "lex-057",
+      "script": "latin",
+      "rank": 6
+    },
+    {
+      "id": "lex-058",
+      "script": "latin",
+      "rank": 11
+    },
+    {
+      "id": "lex-059",
+      "script": "gujarati",
+      "rank": 16
+    },
+    {
+      "id": "lex-060",
+      "script": "latin",
+      "rank": 21
+    },
+    {
+      "id": "lex-061",
+      "script": "gujarati",
+      "rank": 6
+    },
+    {
+      "id": "lex-062",
+      "script": "latin",
+      "rank": 219
+    },
+    {
+      "id": "lex-063",
+      "script": "gujarati",
+      "rank": 41
+    },
+    {
+      "id": "lex-064",
+      "script": "latin",
+      "rank": 110
+    },
+    {
+      "id": "lex-065",
+      "script": "gujarati",
+      "rank": 4
+    },
+    {
+      "id": "lex-066",
+      "script": "latin",
+      "rank": 138
+    },
+    {
+      "id": "lex-067",
+      "script": "gujarati",
+      "rank": 113
+    },
+    {
+      "id": "lex-068",
+      "script": "gujarati",
+      "rank": 152
+    },
+    {
+      "id": "lex-069",
+      "script": "latin",
+      "rank": 368
+    },
+    {
+      "id": "lex-070",
+      "script": "latin",
+      "rank": 35
+    },
+    {
+      "id": "lex-071",
+      "script": "mixed",
+      "rank": 2
+    },
+    {
+      "id": "lex-072",
+      "script": "gujarati",
+      "rank": 48
+    },
+    {
+      "id": "lex-073",
+      "script": "latin",
+      "rank": 220
+    },
+    {
+      "id": "lex-074",
+      "script": "latin",
+      "rank": 115
+    },
+    {
+      "id": "lex-075",
+      "script": "latin",
+      "rank": 12
+    },
+    {
+      "id": "lex-076",
+      "script": "latin",
+      "rank": 14
+    },
+    {
+      "id": "lex-077",
+      "script": "gujarati",
+      "rank": 84
+    },
+    {
+      "id": "lex-078",
+      "script": "latin",
+      "rank": 167
+    },
+    {
+      "id": "lex-079",
+      "script": "gujarati",
+      "rank": 27
+    }
+  ]
+}

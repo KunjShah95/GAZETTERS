@@ -32,6 +32,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 from fastapi.staticfiles import StaticFiles
 
 from portal import land_match as land_match_lib
+from portal import rag as rag_lib
 
 BASE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = BASE_DIR.parent
@@ -543,6 +544,51 @@ def serve_pdf(filename: str, download: bool = False):
     if download:
         headers["Content-Disposition"] = f'attachment; filename="{name}"'
     return FileResponse(path, media_type="application/pdf", headers=headers)
+
+
+@app.get("/api/rag/search")
+def rag_search(
+    q: str = Query("", max_length=200, description="free-text query"),
+    year: Optional[int] = Query(None, ge=1991, le=2100),
+    gazette_type: Optional[str] = Query(None, alias="type"),
+    part: Optional[str] = None,
+    department: Optional[str] = None,
+    limit: int = Query(10, ge=1, le=50),
+    db: sqlite3.Connection = Depends(get_db),
+):
+    """Hybrid retrieval for the RAG layer: metadata filter + BM25, RRF-fused.
+
+    Returns citation-ready items (uid + snippet). The dense retriever joins the
+    same fusion list once the vector index exists (docs/RAG_PRODUCTION_PLAN.md).
+    """
+    if not q.strip() and not any((year, gazette_type, part, department)):
+        raise HTTPException(status_code=400, detail="q or at least one filter is required")
+    hits = rag_lib.search(
+        db, q, department=department, year=year, gazette_part=part, gazette_type=gazette_type, limit=limit
+    )
+    rows = {}
+    if hits:
+        placeholders = ",".join("?" for _ in hits)
+        rows = {
+            r["uid"]: r
+            for r in db.execute(f"SELECT * FROM gazettes WHERE uid IN ({placeholders})", [h.uid for h in hits])
+        }
+    items = []
+    for hit in hits:
+        row = rows.get(hit.uid)
+        if row is None:
+            continue
+        item = serialize(row)
+        item["snippet"] = clean_snippet(hit.snippet) or item.get("snippet")
+        item["score"] = round(hit.score, 6)
+        item["citation"] = hit.uid  # becomes uid#page=N once chunk rows carry pages
+        items.append(item)
+    return {
+        "query": q,
+        "filters": {"year": year, "type": gazette_type, "part": part, "department": department},
+        "total": len(items),
+        "items": items,
+    }
 
 
 @app.get("/health")
