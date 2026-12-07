@@ -1,0 +1,108 @@
+{
+  "queries": 120,
+  "retrievers": {
+    "filter": {
+      "recall@5": 0.0142,
+      "recall@10": 0.0278,
+      "recall@25": 0.0485,
+      "recall_capped@10": 0.9375,
+      "precision@10": 0.9375,
+      "mrr@10": 0.9875,
+      "ndcg@10": 0.9443,
+      "queries": 40,
+      "p50_ms": 83.84,
+      "p95_ms": 90.77
+    },
+    "fts": {
+      "recall@5": 0.3584,
+      "recall@10": 0.4168,
+      "recall@25": 0.4838,
+      "recall_capped@10": 0.4392,
+      "precision@10": 0.0642,
+      "mrr@10": 0.2942,
+      "ndcg@10": 0.3251,
+      "queries": 120,
+      "p50_ms": 493.68,
+      "p95_ms": 1010.03
+    },
+    "hybrid": {
+      "recall@5": 0.0154,
+      "recall@10": 0.0308,
+      "recall@25": 0.0574,
+      "recall_capped@10": 1.0,
+      "precision@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "queries": 40,
+      "p50_ms": 180.66,
+      "p95_ms": 415.83
+    }
+  },
+  "by_kind": {
+    "lexical": {
+      "filter": {
+        "queries": 0,
+        "p50_ms": 0,
+        "p95_ms": 0
+      },
+      "fts": {
+        "recall@5": 0.5375,
+        "recall@10": 0.625,
+        "recall@25": 0.725,
+        "recall_capped@10": 0.625,
+        "precision@10": 0.0625,
+        "mrr@10": 0.4109,
+        "ndcg@10": 0.4618,
+        "queries": 80,
+        "p50_ms": 553.13,
+        "p95_ms": 880.02
+      },
+      "hybrid": {
+        "queries": 0,
+        "p50_ms": 0,
+        "p95_ms": 0
+      }
+    },
+    "faceted": {
+      "filter": {
+        "recall@5": 0.0142,
+        "recall@10": 0.0278,
+        "recall@25": 0.0485,
+        "recall_capped@10": 0.9375,
+        "precision@10": 0.9375,
+        "mrr@10": 0.9875,
+        "ndcg@10": 0.9443,
+        "queries": 40,
+        "p50_ms": 84.51,
+        "p95_ms": 91.72
+      },
+      "fts": {
+        "recall@5": 0.0001,
+        "recall@10": 0.0003,
+        "recall@25": 0.0014,
+        "recall_capped@10": 0.0675,
+        "precision@10": 0.0675,
+        "mrr@10": 0.0608,
+        "ndcg@10": 0.0515,
+        "queries": 40,
+        "p50_ms": 222.2,
+        "p95_ms": 255.1
+      },
+      "hybrid": {
+        "recall@5": 0.0154,
+        "recall@10": 0.0308,
+        "recall@25": 0.0574,
+        "recall_capped@10": 1.0,
+        "precision@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "queries": 40,
+        "p50_ms": 178.12,
+        "p95_ms": 189.61
+      }
+    }
+  },
+  "db": "C:\\GAZETTERS\\portal\\gazettes.db",
+  "db_rows": 43020,
+  "db_with_text": 42880
+}

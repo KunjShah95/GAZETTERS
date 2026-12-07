@@ -1,0 +1,1406 @@
+{
+ "_about": "Deterministic retrieval-evaluation queries generated from the gazette corpus. Rebuild with: py -m portal.eval_retrieval --build",
+ "seed": 20261207,
+ "queries": [
+  {
+   "id": "lex-000",
+   "kind": "lexical",
+   "query": "ÔëÚë/ßõVËùßLË/ÎõÀËßí/ÀëßÂëÞë QëëìSëïÀù µÕß ±ëäUÝÀÕHëõ ìÞÝ_hëHë ÜðÀí åÀëÝ Öõ ÜëËõ ÞíÇõ ÉHëëTÝë ÜðÉÚÞë Üðtë±ù çìèÖÞð_",
+   "expected": [
+    "c57b3ce8e9848d564e555f417aa1efff"
+   ],
+   "source_uid": "c57b3ce8e9848d564e555f417aa1efff"
+  },
+  {
+   "id": "lex-001",
+   "kind": "lexical",
+   "query": "કે અાંક્લેશ્વર તાલુકાના ધાંતુરીયા ગામે નમાદા નદી પર ભરૂિ તાલુકાના ભાડભુત ગામ પાસે બેરેજ",
+   "expected": [
+    "e2b0b7b9f26a788a440d68c62c88dc89"
+   ],
+   "source_uid": "e2b0b7b9f26a788a440d68c62c88dc89"
+  },
+  {
+   "id": "lex-002",
+   "kind": "lexical",
+   "query": "કારણો અસ્સ્તત્વ ધરાવે છે તેવો અચિપ્રાય થતો હોવાથી જમીન સાંપાદન પુનઃસ્થાપન અને પુનવવસવાટમાાં વ્યાજબી",
+   "expected": [
+    "344d4278ab12a17969d87d0cd595f242"
+   ],
+   "source_uid": "344d4278ab12a17969d87d0cd595f242"
+  },
+  {
+   "id": "lex-003",
+   "kind": "lexical",
+   "query": "MáëVËíÀ Øùßí ÀëEë MëëRëõSëí IëJëë ±LRë èëìLëïÀëßÀ MëØëJëùóLëë ÀùËÙBë ÀßõSë ±Lëõ LëùLë OëëRëùìÍïBëþõOëSë èùRë",
+   "expected": [
+    "89553413ef9ec78d698577d6737b617f"
+   ],
+   "source_uid": "89553413ef9ec78d698577d6737b617f"
+  },
+  {
+   "id": "lex-004",
+   "kind": "lexical",
+   "query": "Malhotra GJ01504 4th Additional Disitrict Judge Surat as Special Officer on order to work",
+   "expected": [
+    "8c6d2ca87e50ac25c59e0939b587fd9c"
+   ],
+   "source_uid": "8c6d2ca87e50ac25c59e0939b587fd9c"
+  },
+  {
+   "id": "lex-005",
+   "kind": "lexical",
+   "query": "સરકારનુાં સાંયુક્ત સાહસ જેનો આમાાં હવે પછી “સાંપાદક સાંસ્થા” એમ ઉલ્લેખ કરવામાાં આવેલ છે",
+   "expected": [
+    "df48d9c7a775c401c0b4b00b300b2abc"
+   ],
+   "source_uid": "df48d9c7a775c401c0b4b00b300b2abc"
+  },
+  {
+   "id": "lex-006",
+   "kind": "lexical",
+   "query": "Gujarat hereby declares that the said scheduled lands is required for the public purpose",
+   "expected": [
+    "4c96544d3c27e52871d8e1e7d2db28a4"
+   ],
+   "source_uid": "4c96544d3c27e52871d8e1e7d2db28a4"
+  },
+  {
+   "id": "lex-007",
+   "kind": "lexical",
+   "query": "of the Constitution of India the Governor of Gujarat hereby makes the following rules",
+   "expected": [
+    "02fab2e873924c5c1e0466345aafde50"
+   ],
+   "source_uid": "02fab2e873924c5c1e0466345aafde50"
+  },
+  {
+   "id": "lex-008",
+   "kind": "lexical",
+   "query": "Government Accepts No Responsibility As To The Authority Of The Contents Of The Notice",
+   "expected": [
+    "b9ff77423f6172e66b5b103c1fb4202a"
+   ],
+   "source_uid": "b9ff77423f6172e66b5b103c1fb4202a"
+  },
+  {
+   "id": "lex-009",
+   "kind": "lexical",
+   "query": "mentioned in the Schedule annexed hereto is are required for the purpose of acquisition",
+   "expected": [
+    "0d1d176352bab930231f81cddeccb828"
+   ],
+   "source_uid": "0d1d176352bab930231f81cddeccb828"
+  },
+  {
+   "id": "lex-010",
+   "kind": "lexical",
+   "query": "અને થી મળેલ સત્તાની રૂઈએ રાજ્ય ાંટણી આયોગ રાજ્યના છોટાઉદેપુર ચજલ્લાના નસવાડી તાલુકા પાંિાયતના",
+   "expected": [
+    "64fdcaa79506eb12fff88f3643ee9bec"
+   ],
+   "source_uid": "64fdcaa79506eb12fff88f3643ee9bec"
+  },
+  {
+   "id": "lex-011",
+   "kind": "lexical",
+   "query": "તેમ ઉલ્લેખ કરવામાાં આવશે ગુજરાત સરકાર આથી જાહેર કરે છે કે સાથે જોડેલ અનુસુચિમાાં",
+   "expected": [
+    "e45a4a8d92a236c9b2bf078c109f4b86"
+   ],
+   "source_uid": "e45a4a8d92a236c9b2bf078c109f4b86"
+  },
+  {
+   "id": "lex-012",
+   "kind": "lexical",
+   "query": "ના પ્રોજેક્ટને ઉલ્લેચખત આાંતરમાળખાકીય પ્રોજેક્ટના બાાંધકામ માટેની અનુસૂચિત ચવસ્તારની જમીનના સાંપાદનના સાંબાંધમાાં પુન સ્થાપન",
+   "expected": [
+    "e4313fe8cce8ab1edaf245c0620fb64e"
+   ],
+   "source_uid": "e4313fe8cce8ab1edaf245c0620fb64e"
+  },
+  {
+   "id": "lex-013",
+   "kind": "lexical",
+   "query": "રિનામાાં કે બેઠક ફાળવણીમાાં કોઈ ફેરફાર કરવાપાર હોઈ સુધારેલ પ્રાથચમક આદેશમાાં દશાચવેલ સીમાાંકન અને",
+   "expected": [
+    "9fe5cf4bb09a22b38f8640f5439751cd"
+   ],
+   "source_uid": "9fe5cf4bb09a22b38f8640f5439751cd"
+  },
+  {
+   "id": "lex-014",
+   "kind": "lexical",
+   "query": "જુદા જુદા ખાનગી ઇનપુટો ધયાને લેતાં જિલ્ામાં અસામાજીક તતવો Äëરા અઘટિત બનાવ બને તે",
+   "expected": [
+    "a853b5b0bfbe490159eaf482ce5b7b32"
+   ],
+   "source_uid": "a853b5b0bfbe490159eaf482ce5b7b32"
+  },
+  {
+   "id": "lex-015",
+   "kind": "lexical",
+   "query": "સાંતોષ થયેલ છે અને મોજે હચમરપરનાની તા રાપર ચજ કચ્છ નીિેના પરરચર્ષ્ટ-કમાાં દર્ાવેલ ચવગતો",
+   "expected": [
+    "b0e64ed7cf82a14d601957c2d01b70ea"
+   ],
+   "source_uid": "b0e64ed7cf82a14d601957c2d01b70ea"
+  },
+  {
+   "id": "lex-016",
+   "kind": "lexical",
+   "query": "ચલગ્નાઈટ પ્રોજેક્ટ માટે ખાણકામ અને તેને લગતી ઈત્તરપ્રવૃચત્ત”ના જાહેર હેતુના આાંતરમાળખાકીય પ્રોજેક્ટ માટે જમીનની",
+   "expected": [
+    "114203a1aa80b4ab5a8c5a0ca0c2d531"
+   ],
+   "source_uid": "114203a1aa80b4ab5a8c5a0ca0c2d531"
+  },
+  {
+   "id": "lex-017",
+   "kind": "lexical",
+   "query": "માટે શ્રી પરેશભાઈ ધાનાણી જે તારીખથી ચવરોધપક્ષના નેતા હોતાાં બાંધ થયાાં છે તે તારીખ",
+   "expected": [
+    "7ebcf9a3e2c60459ef0a56bde7afded9"
+   ],
+   "source_uid": "7ebcf9a3e2c60459ef0a56bde7afded9"
+  },
+  {
+   "id": "lex-018",
+   "kind": "lexical",
+   "query": "તથા હાવભાવ તથા ચેષ્ા કરવાનું તથા પત્રો પત્રીકાઓ પલેકાર્ડોો ચીત્રો નિશાનીઓ દેખાડવાનું અથવા ફેલાવો",
+   "expected": [
+    "a055f484db12024b67cab111fff4e739"
+   ],
+   "source_uid": "a055f484db12024b67cab111fff4e739"
+  },
+  {
+   "id": "lex-019",
+   "kind": "lexical",
+   "query": "ઠરાવ તા.૧૫/૦૨/૧૯૯૯ નીી સૂચના મુજબ ગુજરાત પોલીીસ અધિનિયમ-૧૯૫૧ હેઠળનીી જિલ્ા મેજિસ્ટ્ેટશ્રીનીી સત્ા અધિક જિલ્ા",
+   "expected": [
+    "016af3397a1b01952b480f8ced04d7db"
+   ],
+   "source_uid": "016af3397a1b01952b480f8ced04d7db"
+  },
+  {
+   "id": "lex-020",
+   "kind": "lexical",
+   "query": "પ્રમાણપત્ર પર સક્ષમ સત્તાચધકારી તરીકે જાહેર કરેલ હોય તેવી કિંપની અથવા સાંસ્થાના મેનેચજાંગ રડરેક્ટર",
+   "expected": [
+    "2c51934b954c669b9f2f6c9799f1f75f"
+   ],
+   "source_uid": "2c51934b954c669b9f2f6c9799f1f75f"
+  },
+  {
+   "id": "lex-021",
+   "kind": "lexical",
+   "query": "±ìÔÀëßí ÖßíÀõ Éõ Öõ MáùË ÜëËõ áíÔõá Üëßë ìÞHëýÝùÞë µÖëßë ÞÜñÞù-ÒÒÌÓÓ Þí ÞÀá ÝùÉÞëÜëo",
+   "expected": [
+    "0338cd64d1cf412dfe0fc92eaef752ff"
+   ],
+   "source_uid": "0338cd64d1cf412dfe0fc92eaef752ff"
+  },
+  {
+   "id": "lex-022",
+   "kind": "lexical",
+   "query": "જમીનને ચબન-ખેતીચવર્યક હેતુમાાં ફેરવવા માટે તેમાાં ચનર્દિષ્ટ કયાષ પ્રમાણે જાહેર ટ્રસ્ટ અથવા કંપની જે",
+   "expected": [
+    "38e4d9fbc480ce4aab247acaf849b06d"
+   ],
+   "source_uid": "38e4d9fbc480ce4aab247acaf849b06d"
+  },
+  {
+   "id": "lex-023",
+   "kind": "lexical",
+   "query": "±Þõ äÖýÜëÞ Õhëù ¦ëßë Àßëääë ÜëËõ Õùáíç ±ìÔZëÀlí±õ Éwßí ÀëÝýäëèí ÀßëääëÞí ßèõåõ Ö×ë Öõ",
+   "expected": [
+    "f9dd2c8e494e4e38907a80357bdf2bb6"
+   ],
+   "source_uid": "f9dd2c8e494e4e38907a80357bdf2bb6"
+  },
+  {
+   "id": "lex-024",
+   "kind": "lexical",
+   "query": "çÀóá ×í ßõSäõ ÎëËÀ çðÔíÞù ßVÖù Ú_Ô ÀßäëÜë_ ±ëäõ Èõ Ö×ë ±ë ßVÖë±ù ÕßÞð_",
+   "expected": [
+    "71274f9b5db28675825ae2fcd8a9a205"
+   ],
+   "source_uid": "71274f9b5db28675825ae2fcd8a9a205"
+  },
+  {
+   "id": "lex-025",
+   "kind": "lexical",
+   "query": "અિુસ ધચમાં જણાવેલ તાલુકાિી ગ્રામ પંચાયતોિા વોર્ય/સરપંચિી બેઠકો ભરવા માટે ંટણી યોજવા િીચે મુજબ",
+   "expected": [
+    "3b4bfae1f3ef7b3a4a108bfdafeeafe4"
+   ],
+   "source_uid": "3b4bfae1f3ef7b3a4a108bfdafeeafe4"
+  },
+  {
+   "id": "lex-026",
+   "kind": "lexical",
+   "query": "ÔëßÀùÞõ ÕþùÕËaÀëÍó ±ëÕäëÞë ±ëåÝ×í ÍÿùÞ ËõÀÞùáù° ¦ëßë ìÜáÀÖùÞð_ çßäõ Àßäë VäëìÜIä SVAMITVA Survey of",
+   "expected": [
+    "e7936b46a4e258d17db663725de289c5"
+   ],
+   "source_uid": "e7936b46a4e258d17db663725de289c5"
+  },
+  {
+   "id": "lex-027",
+   "kind": "lexical",
+   "query": "આવેલ છે તે ના આાંતરમાળખાકકય પ્રોજેકટના બાાંધકામ માટે ભારત સરકાર અને સહભાગી રાજ્ય સરકારોનુાં",
+   "expected": [
+    "4491652cf7b4edb42968fcdd5b42ca42"
+   ],
+   "source_uid": "4491652cf7b4edb42968fcdd5b42ca42"
+  },
+  {
+   "id": "lex-028",
+   "kind": "lexical",
+   "query": "સત્તા અન્વયે ચજલ્લા રચજસ્ટ્રારશ્રી સહકારી માંડળીઓ ચજ.સુરેન્રનગરના તા.૧૨/૧૧/૨૦૦૭ ના હુકમથી શ્રી ધાાંગધ્રા તાલુકા સહકારી",
+   "expected": [
+    "2c51934b954c669b9f2f6c9799e17118"
+   ],
+   "source_uid": "2c51934b954c669b9f2f6c9799e17118"
+  },
+  {
+   "id": "lex-029",
+   "kind": "lexical",
+   "query": "District Rajkot hereinafter referred to as “the said Trust” is trust registered under the",
+   "expected": [
+    "1e2801e03f25978a1bf748a123d1058f"
+   ],
+   "source_uid": "1e2801e03f25978a1bf748a123d1058f"
+  },
+  {
+   "id": "lex-030",
+   "kind": "lexical",
+   "query": "ç_Ú_ìÔÖ ÖëáðÀëÞë ÖëáðÀë ìäÀëç ±ìÔÀëßílí±ù±õ Ö×ë ìÉSáëÞë ±LÝ ìäVÖëßùÜë_ ÜðAÝ ìÉSáë ±ëßùBÝ ±ìÔÀëßílí ½ÜÞÃßõ",
+   "expected": [
+    "211c3969fad98974d2fcf163094ff146"
+   ],
+   "source_uid": "211c3969fad98974d2fcf163094ff146"
+  },
+  {
+   "id": "lex-031",
+   "kind": "lexical",
+   "query": "that there is Possibility that the land notified in the schedule appended herewith will",
+   "expected": [
+    "4c8a470f23f44e0469fd032cd2b07d2f"
+   ],
+   "source_uid": "4c8a470f23f44e0469fd032cd2b07d2f"
+  },
+  {
+   "id": "lex-032",
+   "kind": "lexical",
+   "query": "પ્રજા ર્ચિ ડેમોક્રેટટક પાટી પક્ષને ‘ભાલા ફેંક’ પ્રતીક ફાળવવા સામે કોઈપણ ર્ખ્સ સાંસ્થા સાંઘ",
+   "expected": [
+    "1a61c18bef7a88c267439475323001ff"
+   ],
+   "source_uid": "1a61c18bef7a88c267439475323001ff"
+  },
+  {
+   "id": "lex-033",
+   "kind": "lexical",
+   "query": "પ્રાપ્ થતી સત્તાની રૂએ રાજ્ય સરકાર નગર ચનયોજક ભરૂિ શાખા કિેરી ભરૂિની નગર રિના",
+   "expected": [
+    "84fb5bc5b03c3079cb2a7f42b8adc35f"
+   ],
+   "source_uid": "84fb5bc5b03c3079cb2a7f42b8adc35f"
+  },
+  {
+   "id": "lex-034",
+   "kind": "lexical",
+   "query": "યોજનામાાં જે મૂળખાંડોમાાં સામાન્ય કરતા ઓછી કપાત કરેલ હોય તેિા તમામ મૂળખાંડોમાાં યોજનાનો ઇરાદો",
+   "expected": [
+    "8219a927f37a398ad5141a7551916eda"
+   ],
+   "source_uid": "8219a927f37a398ad5141a7551916eda"
+  },
+  {
+   "id": "lex-035",
+   "kind": "lexical",
+   "query": "જમીનની જાહેર ચહતના હેતુ માટે એટલે કે મુાંદરા-લુણી-વડાલા રોડ લુણી બાયપાસ કક.મી.૦/૦૦ થી ૧૬/૫૦૦",
+   "expected": [
+    "9c55cdc04d16dd0ae6308a07d057333b"
+   ],
+   "source_uid": "9c55cdc04d16dd0ae6308a07d057333b"
+  },
+  {
+   "id": "lex-036",
+   "kind": "lexical",
+   "query": "In the said rules in rule in sub-rule for the proviso and Table and",
+   "expected": [
+    "0a9197c1c9810ef673dbc19975673f37"
+   ],
+   "source_uid": "0a9197c1c9810ef673dbc19975673f37"
+  },
+  {
+   "id": "lex-037",
+   "kind": "lexical",
+   "query": "Government Accepts No Responsibility As To The Authority Of The Contents Of The Notice",
+   "expected": [
+    "cda61f8c6d786288e568f11a500ef5b4"
+   ],
+   "source_uid": "cda61f8c6d786288e568f11a500ef5b4"
+  },
+  {
+   "id": "lex-038",
+   "kind": "lexical",
+   "query": "ધર્મશાળા સામાજીક તથા ધાર્મીીક પ્રસંગો યયોજાતા તમામ પાર્ટી પ્લોટટો/અતિથિગૃહો જયયાં બહારના માણસોને રહેવાની સુવિધા",
+   "expected": [
+    "55897f7ff6b1d511d64815c808c1e8b6"
+   ],
+   "source_uid": "55897f7ff6b1d511d64815c808c1e8b6"
+  },
+  {
+   "id": "lex-039",
+   "kind": "lexical",
+   "query": "સત્તા અન્દ્વયે રચજસ્ટ્રારશ્રી સહકારી માંડળીઓ ગુજરાત રાજ્ય ગાાંધીનગરના તા.૨૨/૧૦/૨૦૦૯ના હુકમ ક્રમાાંક નસબ/ફડિ/ઝ-૪/૧૧૫૦",
+   "expected": [
+    "ae954412dc905e0da124984f419c73e9"
+   ],
+   "source_uid": "ae954412dc905e0da124984f419c73e9"
+  },
+  {
+   "id": "lex-040",
+   "kind": "lexical",
+   "query": "All the persons interested in these lands are hereby notified not to obstruct and",
+   "expected": [
+    "389caa9e1fd8847f09a6c78f4f3e0fc7"
+   ],
+   "source_uid": "389caa9e1fd8847f09a6c78f4f3e0fc7"
+  },
+  {
+   "id": "lex-041",
+   "kind": "lexical",
+   "query": "હવે જ્યારે રાજ્ય સરકારે સદરહું અચધચનયમની કલમ-૪૩ મુજબ નાયબ કલેક્ટરશ્રી વેરાવળને ઉલ્લેચખત આાંતરમાળકકય પ્રોજેક્ટના",
+   "expected": [
+    "943b208db0950060aeb075905228d1e8"
+   ],
+   "source_uid": "943b208db0950060aeb075905228d1e8"
+  },
+  {
+   "id": "lex-042",
+   "kind": "lexical",
+   "query": "ÛëßÖíÝ ØoÍ ç_èíÖëÞí ÀáÜ-188 ÜðÉÚ ÀëÝýäëèí Àßäë ÜëËõ ìÉSáë ìåZëHëëìÔÀëßílí ±Üßõáí çÚ_ìÔÖ ØßõÀ ÕßíZëë",
+   "expected": [
+    "3de25f02a22bd9253b3830b6a8dcc728"
+   ],
+   "source_uid": "3de25f02a22bd9253b3830b6a8dcc728"
+  },
+  {
+   "id": "lex-043",
+   "kind": "lexical",
+   "query": "જાહેર હેતુની યોજના એમ ઉલ્લેખ કરવામાાં આવેલ છે તે ના આાંતરમાળખાકીય પ્રોજેક્ટના બાાંધકામ માટે",
+   "expected": [
+    "6a29dc10c51e27502dde310345f02174"
+   ],
+   "source_uid": "6a29dc10c51e27502dde310345f02174"
+  },
+  {
+   "id": "lex-044",
+   "kind": "lexical",
+   "query": "જંગલ વિસતારમાં પર્યાવરણ તથા વનય પ્રાણીીઓને થતુ નુકVëëન અટકાવવા પલાસ્ટીીકના વેચાણ તથા ઉપયોગ ઉપર",
+   "expected": [
+    "feb6038d2fd0a9a498410c82e5c736f0"
+   ],
+   "source_uid": "feb6038d2fd0a9a498410c82e5c736f0"
+  },
+  {
+   "id": "lex-045",
+   "kind": "lexical",
+   "query": "રૂએ સાબરકાંઠા જિલ્ાના હિંમતનગર શહેરમાં નીચે જણાવેેલ વિસતારમાં સમાવિષ્ટ જાહેર સ્થળો જાહેરમાર્ગ ફુુટપાથ ઉપર",
+   "expected": [
+    "08516ecdea8352ff46110c0ad7a05178"
+   ],
+   "source_uid": "08516ecdea8352ff46110c0ad7a05178"
+  },
+  {
+   "id": "lex-046",
+   "kind": "lexical",
+   "query": "થાય તયાાં સુધી અથવા બીજો હુકમ થતા સુધી એમાાંથી જે વહેલુાં હોય તયાાં સુધી",
+   "expected": [
+    "7ba1f20c9df610d2a6a7a6a1b149d3bf"
+   ],
+   "source_uid": "7ba1f20c9df610d2a6a7a6a1b149d3bf"
+  },
+  {
+   "id": "lex-047",
+   "kind": "lexical",
+   "query": "ગેરરીતી કયાય વગર તેમિ કોઈપણ પ્રકારના પ્રલોભનથી દોરવાયા વગર પરીક્ષા આપી શકે તે માટે",
+   "expected": [
+    "7401a92f59e2c67db2fae1fc83280356"
+   ],
+   "source_uid": "7401a92f59e2c67db2fae1fc83280356"
+  },
+  {
+   "id": "lex-048",
+   "kind": "lexical",
+   "query": "જનતાને જોવા માટે તથા યોજના અંગે જરૂરી સમજૂતી આપવા અર્થેે બારડોલી શહેરી િવકાસ સત્ામંડળની",
+   "expected": [
+    "a853b5b0bfbe490159eaf482ce2a0c63"
+   ],
+   "source_uid": "a853b5b0bfbe490159eaf482ce2a0c63"
+  },
+  {
+   "id": "lex-049",
+   "kind": "lexical",
+   "query": "All the persons interested in these lands are hereby notified not to obstruct and",
+   "expected": [
+    "5b8a149640e06f43fb01e921ac2a0e50"
+   ],
+   "source_uid": "5b8a149640e06f43fb01e921ac2a0e50"
+  },
+  {
+   "id": "lex-050",
+   "kind": "lexical",
+   "query": "shall be null and void and no immovable property situated in the said disturbed",
+   "expected": [
+    "c6aa49ac86d2e969bbb5c3b5057123c8"
+   ],
+   "source_uid": "c6aa49ac86d2e969bbb5c3b5057123c8"
+  },
+  {
+   "id": "lex-051",
+   "kind": "lexical",
+   "query": "તેમ ઉલ્લેખ કરવામાાં આવશે ગુજરાત સરકાર આથી જાહેર કરે છે કે સાથે જોડેલ અનુસૂચિમાાં",
+   "expected": [
+    "a2bbf673ba031f50608e6d3b06be4ffd"
+   ],
+   "source_uid": "a2bbf673ba031f50608e6d3b06be4ffd"
+  },
+  {
+   "id": "lex-052",
+   "kind": "lexical",
+   "query": "ટાંચમાં લેવા તથા પ્રાંત અમધકારીશ્રી અમદાવાદ શહેર પમિમ ને “કોમ્પીટન્ટ ઓથોરીટી” તરીકે “ડેઝીગ્નેટેડ કોટટ”ના",
+   "expected": [
+    "30d3c009bb80d7eae64ee96a86ac3a3f"
+   ],
+   "source_uid": "30d3c009bb80d7eae64ee96a86ac3a3f"
+  },
+  {
+   "id": "lex-053",
+   "kind": "lexical",
+   "query": "efficiency and enables beneficiaries to get their entitlements directly in convenient and seamless manner",
+   "expected": [
+    "e32548bc449ca6bb3d8edacaacb96b3b"
+   ],
+   "source_uid": "e32548bc449ca6bb3d8edacaacb96b3b"
+  },
+  {
+   "id": "lex-054",
+   "kind": "lexical",
+   "query": "ખેડૂતો પોતાની ખેતપેદાશોના યોગ્ય વેિાણ માટે ભાવનગર પાચલતાણા કે અન્ય ચજલ્લાઓના માકેટીંગ યાડય સુધી",
+   "expected": [
+    "06a7954a0f80900986c451abf9507ed2"
+   ],
+   "source_uid": "06a7954a0f80900986c451abf9507ed2"
+  },
+  {
+   "id": "lex-055",
+   "kind": "lexical",
+   "query": "hereinafter referred to as The Requiring Body for the public purpose for the purpose",
+   "expected": [
+    "824f180d051871d37041c758da42c7bd"
+   ],
+   "source_uid": "824f180d051871d37041c758da42c7bd"
+  },
+  {
+   "id": "lex-056",
+   "kind": "lexical",
+   "query": "ચવભાગ સ્ટેટ ભુજ જેનો આમાાં હવે પછી સાંપાદક સાંસ્થા એમ ઉલ્લેખ કરવામાાં આવેલ છે",
+   "expected": [
+    "89cbc2b006114a38e3da2d24a41fcd29"
+   ],
+   "source_uid": "89cbc2b006114a38e3da2d24a41fcd29"
+  },
+  {
+   "id": "lex-057",
+   "kind": "lexical",
+   "query": "In the said rules in rule for the word “seven” the word “five” and",
+   "expected": [
+    "5b8a149640e06f43fb01e921ac2a2c35"
+   ],
+   "source_uid": "5b8a149640e06f43fb01e921ac2a2c35"
+  },
+  {
+   "id": "lex-058",
+   "kind": "lexical",
+   "query": "Name of Municipality Palanpur District Banaskantha Class",
+   "expected": [
+    "552b44b38abe0c8e08a018f88ad14a58"
+   ],
+   "source_uid": "552b44b38abe0c8e08a018f88ad14a58"
+  },
+  {
+   "id": "lex-059",
+   "kind": "lexical",
+   "query": "હવે જ્યારે ઉક્ત અનુસૂચિત જમીનમાાં સૂચિત પ્રોજેક્ટ કે નમાદા યોજનાની રોઝુ ડિસ્રીબ્યુટરી નહેરના બાાંધકામ",
+   "expected": [
+    "e47129128ff264dfa73ceac24433e1da"
+   ],
+   "source_uid": "e47129128ff264dfa73ceac24433e1da"
+  },
+  {
+   "id": "lex-060",
+   "kind": "lexical",
+   "query": "ÀëÝýäëèí Àßäë ÜëËõ ±Üßõáí ìÉSáëÞë èõÍ ÀùLçËõÚá Àõ Ö×í µÕßÞù ØßF½õ ÔßëäÖë ÖÜëÜ Õùáíç",
+   "expected": [
+    "8c3e4a43b1615133f6cec2414e0c9233"
+   ],
+   "source_uid": "8c3e4a43b1615133f6cec2414e0c9233"
+  },
+  {
+   "id": "lex-061",
+   "kind": "lexical",
+   "query": "દરખાસ્ટ્ત રજૂ થયેલ છે ત્યારે પ્રોજેક્ટ માટે સાંપાદન કરવાની થતી ઉપરોક્ત ઓછામાાં ઓછી જમીનનો",
+   "expected": [
+    "bec3cb64f79b875733177fd0ed1e09cb"
+   ],
+   "source_uid": "bec3cb64f79b875733177fd0ed1e09cb"
+  },
+  {
+   "id": "lex-062",
+   "kind": "lexical",
+   "query": "the date upto which appeal or application as the case may be may be",
+   "expected": [
+    "f014d5308ad83d539f4b3099eccedec6"
+   ],
+   "source_uid": "f014d5308ad83d539f4b3099eccedec6"
+  },
+  {
+   "id": "lex-063",
+   "kind": "lexical",
+   "query": "બદલે “પર વેરા મુદત કરતાાં મોડી નચહ તેટલી વેરા મુદતમાાં રાજ્ય વેરો િૂકવશે જેમાાં",
+   "expected": [
+    "7dd5ef72f9793dce5e5e5d7361151913"
+   ],
+   "source_uid": "7dd5ef72f9793dce5e5e5d7361151913"
+  },
+  {
+   "id": "lex-064",
+   "kind": "lexical",
+   "query": "Officer Narmada Yojana Patan under sub-section of section of the Act and it is",
+   "expected": [
+    "0f5c5ea802c2d5f88408b2ac65fc414c"
+   ],
+   "source_uid": "0f5c5ea802c2d5f88408b2ac65fc414c"
+  },
+  {
+   "id": "lex-065",
+   "kind": "lexical",
+   "query": "હાથીજણ-૩ માં “ગાર્ડન” ના હેતુ માટે સંપ્રાપ્ત થયેલ અંતિમખંડ નં.૫૩ અંતિમખંડ નં.૫૫ અંતિમખંડ નં.૫૬",
+   "expected": [
+    "51785ea666c7db2abea7f2b1c376a976"
+   ],
+   "source_uid": "51785ea666c7db2abea7f2b1c376a976"
+  },
+  {
+   "id": "lex-066",
+   "kind": "lexical",
+   "query": "çkëëÞí w±õ ìçËí çßäõ ÜõLÝð±áÞë_ Õëßë-7Þí ìäÃÖõ ÜùÉõ-ßëÝÕðß ÖëáðÀù-ä_×âí ìÉSáù-É\\ÞëÃÏÞí ±ë çë×õÞë_ ÕìßìåWË-± ÂõÖí",
+   "expected": [
+    "917bb94c1de2fbff2de028b7205616b3"
+   ],
+   "source_uid": "917bb94c1de2fbff2de028b7205616b3"
+  },
+  {
+   "id": "lex-067",
+   "kind": "lexical",
+   "query": "ગુજરાત ગેઝેટમાાં અાંગ્રેજીમાાં પ્રચસદ્ધ થયેલા ગુજરાત સરકારના ગૃહ નવભાગિા તારીખઃ ૯મી ફેબ્રુઆરી ૨૦૨૪િા જાહેરિામા",
+   "expected": [
+    "8edfc805d890fb9dca6113527ddd61a8"
+   ],
+   "source_uid": "8edfc805d890fb9dca6113527ddd61a8"
+  },
+  {
+   "id": "lex-068",
+   "kind": "lexical",
+   "query": "સમ વવ ત્ર સાંભસવત ઉમેદવ રોની દી બન વીને અસલ પ્રમ ણપત્રોની ચક સણીને",
+   "expected": [
+    "39523b279277cf46de22aa87042a87be"
+   ],
+   "source_uid": "39523b279277cf46de22aa87042a87be"
+  },
+  {
+   "id": "lex-069",
+   "kind": "lexical",
+   "query": "or persons interested that the Government of Gujarat is satisfied with the report submitted",
+   "expected": [
+    "a40c251cb044967b6ed3a6a3a3c179fe"
+   ],
+   "source_uid": "a40c251cb044967b6ed3a6a3a3c179fe"
+  },
+  {
+   "id": "lex-070",
+   "kind": "lexical",
+   "query": "Këù.9 Jëí MëùVË BëþõFRëð±õË ÀùWëó VëðKëíLëë ÀùEëíîBë VëõLËßù/ËRëðUëLë ÀSëëVëíVë IëõQëÉ IëQëëQë MëþÀëßLëí VMëKëëóIQëÀ/PëßIëí ±îBëõLëí",
+   "expected": [
+    "92bd8b218f71c51f7768cf783d73955f"
+   ],
+   "source_uid": "92bd8b218f71c51f7768cf783d73955f"
+  },
+  {
+   "id": "lex-071",
+   "kind": "lexical",
+   "query": "±ëJëí è\\î સી.કે.ઉંધાડ °.±õ.±õVë ±ìÔÀ ìÉïSSëë QëõìÉïVËÿõË LëQëóØë-ßëÉMëíMëYëë ÃðÉßëÖ Õùáíç ±ìKëïìLëïRëQë 1951Þí ÀáÜ-37 Ö×ë",
+   "expected": [
+    "f24d727f8621d9ebf14841811f30c5f4"
+   ],
+   "source_uid": "f24d727f8621d9ebf14841811f30c5f4"
+  },
+  {
+   "id": "lex-072",
+   "kind": "lexical",
+   "query": "મહિલાઓ અને અન્ય મજુરોને સંબંધિત મજુર ઠેકેદાર કોન્ટ્ાકટર ધ્વાારા બાંધકામના સ્થળે પીવાના પાણી વિજળી",
+   "expected": [
+    "89dd95801f7410c084bafc2ecbaa9241"
+   ],
+   "source_uid": "89dd95801f7410c084bafc2ecbaa9241"
+  },
+  {
+   "id": "lex-073",
+   "kind": "lexical",
+   "query": "Government directs that the right of user in the said land shall instead of",
+   "expected": [
+    "614fcc02d06d8709704c8e8b344e5b9a"
+   ],
+   "source_uid": "614fcc02d06d8709704c8e8b344e5b9a"
+  },
+  {
+   "id": "lex-074",
+   "kind": "lexical",
+   "query": "çëÜõá Àßõá ±ÞðçñìÇÜë_ ìÞìØýWË Àßõáí ÚëÚÖù çë×õ ç_ÀâëÝõáí ±úzùìÃÀ ÖÀßëß ç_VJëë ìTëïPëëBëíRë ìLëïRëëQëÀlí BëðÉßëIë",
+   "expected": [
+    "1b456f90a8f6d41ab1f31306108ecdc6"
+   ],
+   "source_uid": "1b456f90a8f6d41ab1f31306108ecdc6"
+  },
+  {
+   "id": "lex-075",
+   "kind": "lexical",
+   "query": "Üâõá çÖëÞí w±õ ±ë×í ÎßÜëäð_ È\\_ Àõ ØõäÛñìÜ ¦ëßÀë ìÉSáëÞë ¦ëßÀë ÖëáðÀëÞë À<ß_Ãë Ö×ë",
+   "expected": [
+    "12e2944fcf78e9793b37b569d6a0362d"
+   ],
+   "source_uid": "12e2944fcf78e9793b37b569d6a0362d"
+  },
+  {
+   "id": "lex-076",
+   "kind": "lexical",
+   "query": "µSáõÂ ×Ýõá É\\Øë-É\\Øë äëèÞùÞõ Ëùá ËõZë ÛßäëÜë_×í Üðã@Ö ±ëÕäëÜë_ ±ëäõá Èõ ±×äë ÀLçõåÞ Õëç",
+   "expected": [
+    "414bb8c116134f6ce504d40e4f6b8b99"
+   ],
+   "source_uid": "414bb8c116134f6ce504d40e4f6b8b99"
+  },
+  {
+   "id": "lex-077",
+   "kind": "lexical",
+   "query": "કરવામાાં આવશે ગુજરાત સરકાર આથી જાહેર કરે છે કે સાથે જોડેલ અનુસૂચિમાાં બતાવવામાાં આવેલ",
+   "expected": [
+    "114203a1aa80b4ab5a8c5a0ca0a16d66"
+   ],
+   "source_uid": "114203a1aa80b4ab5a8c5a0ca0a16d66"
+  },
+  {
+   "id": "lex-078",
+   "kind": "lexical",
+   "query": "Gujarat hereby extend the period to one year From the date of 14/09/2021 for",
+   "expected": [
+    "211c3969fad98974d2fcf1630993e8b6"
+   ],
+   "source_uid": "211c3969fad98974d2fcf1630993e8b6"
+  },
+  {
+   "id": "lex-079",
+   "kind": "lexical",
+   "query": "દર્ાનવવામાાં આવેલ જમીનની જાહેર ચહતમાાં “અમરેલી રીંગ રોડ નાના માિીયાળા-રાધેશ્યામ િોકડી ના જાહેર હેતુ",
+   "expected": [
+    "a64d53b7195357c4e93a608e5cc67f8d"
+   ],
+   "source_uid": "a64d53b7195357c4e93a608e5cc67f8d"
+  },
+  {
+   "id": "fac-000",
+   "kind": "faceted",
+   "query": "village Revenue Department 2026",
+   "topic": "village",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "village",
+    "department": "Revenue Department",
+    "year": 2026
+   },
+   "expected_count": 1323,
+   "source_uid": "40db4e45d5433ff4912d55ed68aa21b2"
+  },
+  {
+   "id": "fac-001",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2025",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_count": 9574,
+   "source_uid": "26bcc7887a602923f71795b6c25d9aa6"
+  },
+  {
+   "id": "fac-002",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "730988861b43efc3d9e2d3046da3dc1d"
+  },
+  {
+   "id": "fac-003",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "982280fbf5670ef86f274c45d20b5afa"
+  },
+  {
+   "id": "fac-004",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "af8a6dea8f512a7adf31af18bd920e80"
+  },
+  {
+   "id": "fac-005",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "268244d1f7e2e16f117f5690d776d0c1"
+  },
+  {
+   "id": "fac-006",
+   "kind": "faceted",
+   "query": "gujarat Revenue Department 2023",
+   "topic": "gujarat",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2023
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "Revenue Department",
+    "year": 2023
+   },
+   "expected_count": 1097,
+   "source_uid": "c57b3ce8e9848d564e555f417aa1efff"
+  },
+  {
+   "id": "fac-007",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2025",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_count": 9574,
+   "source_uid": "242ab696acb7e534be3a2daf785cd6ab"
+  },
+  {
+   "id": "fac-008",
+   "kind": "faceted",
+   "query": "compensation Revenue Department 2023",
+   "topic": "compensation",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2023
+   },
+   "expected_rule": {
+    "topic": "compensation",
+    "department": "Revenue Department",
+    "year": 2023
+   },
+   "expected_count": 514,
+   "source_uid": "e2b0b7b9f26a788a440d68c62c88dc89"
+  },
+  {
+   "id": "fac-009",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "334f005da23e26809bcd3d467d70dd10"
+  },
+  {
+   "id": "fac-010",
+   "kind": "faceted",
+   "query": "notification Revenue Department 2025",
+   "topic": "notification",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "notification",
+    "department": "Revenue Department",
+    "year": 2025
+   },
+   "expected_count": 1023,
+   "source_uid": "344d4278ab12a17969d87d0cd595f242"
+  },
+  {
+   "id": "fac-011",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2025",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_count": 9574,
+   "source_uid": "18637e4a1c9a3d60e1e48323ecd48004"
+  },
+  {
+   "id": "fac-012",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "d742ba510b031e8d1959b5db0d7a65a6"
+  },
+  {
+   "id": "fac-013",
+   "kind": "faceted",
+   "query": "gujarat Revenue Department 2023",
+   "topic": "gujarat",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2023
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "Revenue Department",
+    "year": 2023
+   },
+   "expected_count": 1097,
+   "source_uid": "89553413ef9ec78d698577d6737b617f"
+  },
+  {
+   "id": "fac-014",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2024",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2024
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2024
+   },
+   "expected_count": 938,
+   "source_uid": "8c6d2ca87e50ac25c59e0939b587fd9c"
+  },
+  {
+   "id": "fac-015",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "4831dafbb82fb303727ad31f30fd0e26"
+  },
+  {
+   "id": "fac-016",
+   "kind": "faceted",
+   "query": "village Revenue Department 2026",
+   "topic": "village",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "village",
+    "department": "Revenue Department",
+    "year": 2026
+   },
+   "expected_count": 1323,
+   "source_uid": "df48d9c7a775c401c0b4b00b300b2abc"
+  },
+  {
+   "id": "fac-017",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2025",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_count": 9574,
+   "source_uid": "6e1c87f5e875e1e95cb873979e1d2a68"
+  },
+  {
+   "id": "fac-018",
+   "kind": "faceted",
+   "query": "compensation Revenue Department 2025",
+   "topic": "compensation",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "compensation",
+    "department": "Revenue Department",
+    "year": 2025
+   },
+   "expected_count": 915,
+   "source_uid": "6954f88ae11542de872c1467f86f10fd"
+  },
+  {
+   "id": "fac-019",
+   "kind": "faceted",
+   "query": "district Urban Development & Urban Housing Department 2024",
+   "topic": "district",
+   "filters": {
+    "department": "Urban Development & Urban Housing Department",
+    "year": 2024
+   },
+   "expected_rule": {
+    "topic": "district",
+    "department": "Urban Development & Urban Housing Department",
+    "year": 2024
+   },
+   "expected_count": 214,
+   "source_uid": "414bb8c116134f6ce504d40e4f9fb7cf"
+  },
+  {
+   "id": "fac-020",
+   "kind": "faceted",
+   "query": "survey Revenue Department 2021",
+   "topic": "survey",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2021
+   },
+   "expected_rule": {
+    "topic": "survey",
+    "department": "Revenue Department",
+    "year": 2021
+   },
+   "expected_count": 558,
+   "source_uid": "4c96544d3c27e52871d8e1e7d2db28a4"
+  },
+  {
+   "id": "fac-021",
+   "kind": "faceted",
+   "query": "notification Finance Department 2025",
+   "topic": "notification",
+   "filters": {
+    "department": "Finance Department",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "notification",
+    "department": "Finance Department",
+    "year": 2025
+   },
+   "expected_count": 57,
+   "source_uid": "98e2a92602cdf42711d72a5e803472e9"
+  },
+  {
+   "id": "fac-022",
+   "kind": "faceted",
+   "query": "village Revenue Department 2026",
+   "topic": "village",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "village",
+    "department": "Revenue Department",
+    "year": 2026
+   },
+   "expected_count": 1323,
+   "source_uid": "a0d75c442026daa8c5c5323929958909"
+  },
+  {
+   "id": "fac-023",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2025",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_count": 9574,
+   "source_uid": "8dc3e0e9b96f217fbaa033e198a6a6d0"
+  },
+  {
+   "id": "fac-024",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "552b44b38abe0c8e08a018f88af32f00"
+  },
+  {
+   "id": "fac-025",
+   "kind": "faceted",
+   "query": "notification Food Civil Supplies & Consumer's Affairs Department 2026",
+   "topic": "notification",
+   "filters": {
+    "department": "Food Civil Supplies & Consumer's Affairs Department",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "notification",
+    "department": "Food Civil Supplies & Consumer's Affairs Department",
+    "year": 2026
+   },
+   "expected_count": 14,
+   "source_uid": "02fab2e873924c5c1e0466345aafde50"
+  },
+  {
+   "id": "fac-026",
+   "kind": "faceted",
+   "query": "village Revenue Department 2021",
+   "topic": "village",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2021
+   },
+   "expected_rule": {
+    "topic": "village",
+    "department": "Revenue Department",
+    "year": 2021
+   },
+   "expected_count": 606,
+   "source_uid": "a0bccc001b3d036434902c7bc509da75"
+  },
+  {
+   "id": "fac-027",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "3867f42c1837cb2e37f5270c5deb6e12"
+  },
+  {
+   "id": "fac-028",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2025",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_count": 9574,
+   "source_uid": "9e916e62d15ab165c67705043f06907c"
+  },
+  {
+   "id": "fac-029",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "c38316c400afc77353fe6a3ef120b74a"
+  },
+  {
+   "id": "fac-030",
+   "kind": "faceted",
+   "query": "gujarat Revenue Department 2025",
+   "topic": "gujarat",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "Revenue Department",
+    "year": 2025
+   },
+   "expected_count": 1072,
+   "source_uid": "3966591a5c1ee5559844cf487d69bf68"
+  },
+  {
+   "id": "fac-031",
+   "kind": "faceted",
+   "query": "survey This Gazette may contain multiple departments/offices. 2026",
+   "topic": "survey",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "survey",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 138,
+   "source_uid": "b9ff77423f6172e66b5b103c1fb4202a"
+  },
+  {
+   "id": "fac-032",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "f844304c8d90e1857f9159da3a7e2005"
+  },
+  {
+   "id": "fac-033",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2025",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_count": 9574,
+   "source_uid": "09d705361ebb3e07d339c9501d5118dd"
+  },
+  {
+   "id": "fac-034",
+   "kind": "faceted",
+   "query": "gujarat Revenue Department 2023",
+   "topic": "gujarat",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2023
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "Revenue Department",
+    "year": 2023
+   },
+   "expected_count": 1097,
+   "source_uid": "0d1d176352bab930231f81cddeccb828"
+  },
+  {
+   "id": "fac-035",
+   "kind": "faceted",
+   "query": "district Other 2024",
+   "topic": "district",
+   "filters": {
+    "department": "Other",
+    "year": 2024
+   },
+   "expected_rule": {
+    "topic": "district",
+    "department": "Other",
+    "year": 2024
+   },
+   "expected_count": 195,
+   "source_uid": "64fdcaa79506eb12fff88f3643ee9bec"
+  },
+  {
+   "id": "fac-036",
+   "kind": "faceted",
+   "query": "village Revenue Department 2026",
+   "topic": "village",
+   "filters": {
+    "department": "Revenue Department",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "village",
+    "department": "Revenue Department",
+    "year": 2026
+   },
+   "expected_count": 1323,
+   "source_uid": "e45a4a8d92a236c9b2bf078c109f4b86"
+  },
+  {
+   "id": "fac-037",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2025",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_count": 9574,
+   "source_uid": "0558ed87265340c0fd3806213a2f44d9"
+  },
+  {
+   "id": "fac-038",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2025",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2025
+   },
+   "expected_count": 9574,
+   "source_uid": "2db3a2eefa7b9aafb0e696cbea4d8152"
+  },
+  {
+   "id": "fac-039",
+   "kind": "faceted",
+   "query": "gujarat This Gazette may contain multiple departments/offices. 2026",
+   "topic": "gujarat",
+   "filters": {
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_rule": {
+    "topic": "gujarat",
+    "department": "This Gazette may contain multiple departments/offices.",
+    "year": 2026
+   },
+   "expected_count": 10863,
+   "source_uid": "f379ff05e149b94d7c4e265fc96c8cb9"
+  }
+ ]
+}
