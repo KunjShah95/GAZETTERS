@@ -134,6 +134,7 @@ def search(
     year: Optional[int] = None,
     gazette_part: Optional[str] = None,
     gazette_type: Optional[str] = None,
+    uids: Optional[Sequence[str]] = None,
     limit: int = 10,
     pool: int = 50,
 ) -> List[Hit]:
@@ -142,9 +143,19 @@ def search(
     The filter ranking is what keeps recall sane when the query text is weak;
     BM25 is what orders inside the filtered set. Both lists are capped at
     `pool` before fusion so one retriever cannot flood the result.
+
+    `uids` scopes retrieval to the gazettes already matched to a land record,
+    so RAG runs over the evidence set instead of the whole corpus.
     """
     filters = {"department": department, "year": year, "gazette_part": gazette_part, "gazette_type": gazette_type}
     where_sql, where_params = _where(filters)
+    if uids is not None:
+        scope = list(dict.fromkeys(uids))
+        if not scope:
+            return []
+        clause = f"g.uid IN ({','.join('?' for _ in scope)})"
+        where_sql = f"{where_sql} AND {clause}" if where_sql else clause
+        where_params = [*where_params, *scope]
     rankings: List[List[str]] = []
     snippets: Dict[str, str] = {}
 

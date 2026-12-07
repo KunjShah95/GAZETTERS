@@ -126,6 +126,14 @@ class SearchTest(unittest.TestCase):
     def test_limit(self):
         self.assertEqual(len(rag.search(self.db, "land", limit=1)), 1)
 
+    def test_uid_scope(self):
+        self.assertEqual([h.uid for h in rag.search(self.db, "land", uids=["u3"])], ["u3"])
+        self.assertEqual(rag.search(self.db, "land", uids=[]), [])
+        # scope + metadata filter, newest first when there is no query text
+        self.assertEqual([h.uid for h in rag.search(self.db, "", uids=["u1", "u2"], year=2024)], ["u2", "u1"])
+        # a uid outside the filter is dropped, not an error
+        self.assertEqual([h.uid for h in rag.search(self.db, "", uids=["u1", "u3"], year=2023)], ["u3"])
+
 
 if __name__ == "__main__":
     unittest.main()

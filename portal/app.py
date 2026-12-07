@@ -553,6 +553,7 @@ def rag_search(
     gazette_type: Optional[str] = Query(None, alias="type"),
     part: Optional[str] = None,
     department: Optional[str] = None,
+    uid: Optional[list[str]] = Query(None, description="scope to these gazette uids (already matched to a record)"),
     limit: int = Query(10, ge=1, le=50),
     db: sqlite3.Connection = Depends(get_db),
 ):
@@ -564,7 +565,7 @@ def rag_search(
     if not q.strip() and not any((year, gazette_type, part, department)):
         raise HTTPException(status_code=400, detail="q or at least one filter is required")
     hits = rag_lib.search(
-        db, q, department=department, year=year, gazette_part=part, gazette_type=gazette_type, limit=limit
+        db, q, department=department, year=year, gazette_part=part, gazette_type=gazette_type, uids=uid, limit=limit
     )
     rows = {}
     if hits:
